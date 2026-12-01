@@ -40,8 +40,8 @@ The registration form **never stores personal information**. The only thing writ
 │       ├── ceyteq-mark.png    # CEYTEQ circular mark, transparent background
 │       ├── ceyteq-og.jpg      # 1200×630 social sharing preview image
 │       ├── favicon.ico / favicon-64 / -192 / -512
-│       ├── *.jpg              # program photography (AI generated, brand palette)
-│       └── il-*.svg           # original brand SVG illustrations for each module
+│       ├── *.jpg              # program photography (AI generated, CEYTEQ palette)
+│       └── il-*.svg           # original brand SVG illustrations (brand library)
 ├── brand/
 │   └── ceyteq-logo-source.jpg # untouched owner-supplied logo render (source of truth)
 └── tools/
