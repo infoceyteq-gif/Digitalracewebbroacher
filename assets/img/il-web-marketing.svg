@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="1200" height="750" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t d">
+<title id="t">Web marketing traffic flow</title><desc id="d">Social and messaging channels sending traffic into a central website window.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F2FAFE"/><stop offset="1" stop-color="#DCEEF9"/>
+  </linearGradient>
+  <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5FBEEA" stop-opacity=".30"/><stop offset="1" stop-color="#0F2645" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#153258"/><stop offset="1" stop-color="#0A1A32"/>
+  </linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5FBEEA"/><stop offset="1" stop-color="#1B8AC4"/>
+  </linearGradient>
+  <linearGradient id="blueSoft" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E6F4FC"/><stop offset="1" stop-color="#BFE4F6"/>
+  </linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A1A32" flood-opacity=".16"/>
+  </filter>
+  <filter id="shs" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0A1A32" flood-opacity=".13"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#1B8AC4" stroke-opacity=".09" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+<rect width="800" height="500" fill="url(#grid)"/>
+<g opacity=".55" aria-hidden="true">
+  <path d="M800 0v150a150 150 0 0 1-150 150H650a150 150 0 0 0 150 150v50a200 200 0 0 1-200-200h50a100 100 0 0 0 100 100V0z" fill="url(#arc)"/>
+  <circle cx="700" cy="330" r="120" fill="none" stroke="#1B8AC4" stroke-opacity=".16" stroke-width="18"/>
+  <circle cx="700" cy="330" r="62" fill="none" stroke="#31A0DA" stroke-opacity=".2" stroke-width="14"/>
+</g>
+<g filter="url(#sh)"><rect x="280" y="120" width="340" height="250" rx="18" fill="#fff"/><rect x="280" y="120" width="340" height="46" rx="18" fill="url(#navy)"/><rect x="280" y="142" width="340" height="24" fill="url(#navy)"/><circle cx="306" cy="143" r="6" fill="#5FBEEA"/><circle cx="326" cy="143" r="6" fill="#31A0DA"/><circle cx="346" cy="143" r="6" fill="#96D6F2"/><rect x="372" y="136" width="210" height="14" rx="7" fill="#fff" opacity=".22"/></g><rect x="310" y="192" width="150" height="22" rx="11" fill="url(#navy)"/><rect x="310" y="232" width="180" height="13" rx="5" fill="#5FBEEA"/><rect x="310" y="257" width="140" height="13" rx="5" fill="#E6F4FC"/><rect x="310" y="286" width="280" height="54" rx="12" fill="url(#blueSoft)"/><rect x="326" y="302" width="96" height="22" rx="11" fill="#31A0DA"/><g filter="url(#shs)"><circle cx="110" cy="150" r="38" fill="#fff" stroke="#96D6F2" stroke-width="2.5"/><rect x="90" y="135" width="40" height="30" rx="9" fill="#0F2645"/><path d="M98 165 l10 10 v-10z" fill="#0F2645"/></g><g filter="url(#shs)"><circle cx="110" cy="330" r="38" fill="#fff" stroke="#96D6F2" stroke-width="2.5"/><circle cx="110" cy="330" r="17" fill="#31A0DA"/><path d="M104 320 l18 10-18 10z" fill="#fff"/></g><g filter="url(#shs)"><circle cx="660" cy="140" r="38" fill="#fff" stroke="#96D6F2" stroke-width="2.5"/><rect x="639" y="124" width="42" height="32" rx="8" fill="#0F2645"/><path d="M641 128 l21 16 21-16" stroke="#5FBEEA" stroke-width="3.5" fill="none"/></g><g filter="url(#shs)"><circle cx="660" cy="330" r="38" fill="#fff" stroke="#96D6F2" stroke-width="2.5"/><rect x="642" y="312" width="16" height="16" rx="5" fill="#31A0DA"/><rect x="662" y="312" width="16" height="16" rx="5" fill="#0F2645"/><rect x="642" y="332" width="16" height="16" rx="5" fill="#0F2645"/><rect x="662" y="332" width="16" height="16" rx="5" fill="#31A0DA"/></g><path d="M150 150 C 210 150 222 190 282 190" stroke="#31A0DA" stroke-width="4" fill="none" stroke-dasharray="9 9" opacity=".75"/><path d="M150 330 C 210 330 222 300 282 300" stroke="#31A0DA" stroke-width="4" fill="none" stroke-dasharray="9 9" opacity=".75"/><path d="M618 140 C 678 140 462 190 522 190" stroke="#31A0DA" stroke-width="4" fill="none" stroke-dasharray="9 9" opacity=".75"/><path d="M618 330 C 678 330 462 300 522 300" stroke="#31A0DA" stroke-width="4" fill="none" stroke-dasharray="9 9" opacity=".75"/></svg>
