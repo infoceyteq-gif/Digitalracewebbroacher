@@ -111,7 +111,10 @@ jobs:
           echo "### 3. TLS certificate"
           echo | openssl s_client -connect "$HOST:443" -servername "$HOST" \
             -showcerts > "$tmp/tls.out" 2> "$tmp/tls.err" || true
-          if grep -q "Verify return code: 0 (ok)" "$tmp/tls.err"; then
+          # openssl s_client prints the session summary - including the
+          # verify return code - on stdout, and the per-depth diagnostics on
+          # stderr, so both streams are searched.
+          if grep -q "Verify return code: 0 (ok)" "$tmp/tls.out" "$tmp/tls.err"; then
             check ok "TLS chain" "verifies against the system trust store"
           else
             check fail "TLS chain" "does not verify"
