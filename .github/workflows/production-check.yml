@@ -110,15 +110,18 @@ jobs:
           echo
           echo "### 3. TLS certificate"
           echo | openssl s_client -connect "$HOST:443" -servername "$HOST" \
-            -verify_return_error > "$tmp/tls.out" 2>&1 || true
-          grep -E "subject=|issuer=|notBefore|notAfter|Verify return code|Protocol" "$tmp/tls.out" | head -10 || true
-          if grep -q "Verify return code: 0 (ok)" "$tmp/tls.out"; then
-            check ok "TLS chain" "verifies"
+            -showcerts > "$tmp/tls.out" 2> "$tmp/tls.err" || true
+          if grep -q "Verify return code: 0 (ok)" "$tmp/tls.err"; then
+            check ok "TLS chain" "verifies against the system trust store"
           else
             check fail "TLS chain" "does not verify"
           fi
-          cert_dates=$(grep -E "notBefore|notAfter" "$tmp/tls.out" | tr '\n' ' ' || true)
-          check ok "Certificate validity" "${cert_dates:-see the log}"
+          protocol=$(grep -hoE "Protocol *: .*|Cipher *: .*|New, TLS[^,]*" "$tmp/tls.out" "$tmp/tls.err" | tr '\n' ' ' || true)
+          check ok "Negotiated protocol" "${protocol:-unknown}"
+          cert=$(openssl x509 -in "$tmp/tls.out" -noout -subject -issuer -dates 2>/dev/null | tr '\n' ' ' || true)
+          check ok "Certificate" "${cert:-could not be read}"
+          san=$(openssl x509 -in "$tmp/tls.out" -noout -ext subjectAltName 2>/dev/null | tr '\n' ' ' || true)
+          check ok "Subject alternative name" "${san:-none}"
 
           echo
           echo "### 4. Served content"
