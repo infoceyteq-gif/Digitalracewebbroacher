@@ -1,0 +1,17 @@
+{
+  "name": "CEYTEQ Digital Race",
+  "short_name": "Digital Race",
+  "description": "CEYTEQ Digital Race — a practical bilingual digital business program for Sri Lankan entrepreneurs. Empowering Digital Evolution.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1A32",
+  "theme_color": "#0A1A32",
+  "lang": "en",
+  "categories": ["business", "education", "productivity"],
+  "icons": [
+    { "src": "assets/img/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="1200" height="750" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t d">
+<title id="t">Digital advertising campaigns</title><desc id="d">A megaphone broadcasting toward a targeting reticle, above rising campaign performance bars.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F2FAFE"/><stop offset="1" stop-color="#DCEEF9"/>
+  </linearGradient>
+  <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5FBEEA" stop-opacity=".30"/><stop offset="1" stop-color="#0F2645" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#153258"/><stop offset="1" stop-color="#0A1A32"/>
+  </linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5FBEEA"/><stop offset="1" stop-color="#1B8AC4"/>
+  </linearGradient>
+  <linearGradient id="blueSoft" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E6F4FC"/><stop offset="1" stop-color="#BFE4F6"/>
+  </linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A1A32" flood-opacity=".16"/>
+  </filter>
+  <filter id="shs" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0A1A32" flood-opacity=".13"/>
+  </filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#1B8AC4" stroke-opacity=".09" stroke-width="1"/>
+  </pattern>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+<rect width="800" height="500" fill="url(#grid)"/>
+<g opacity=".55" aria-hidden="true">
+  <path d="M800 0v150a150 150 0 0 1-150 150H650a150 150 0 0 0 150 150v50a200 200 0 0 1-200-200h50a100 100 0 0 0 100 100V0z" fill="url(#arc)"/>
+  <circle cx="700" cy="330" r="120" fill="none" stroke="#1B8AC4" stroke-opacity=".16" stroke-width="18"/>
+  <circle cx="700" cy="330" r="62" fill="none" stroke="#31A0DA" stroke-opacity=".2" stroke-width="14"/>
+</g>
+<g filter="url(#sh)"><path d="M250 205h150l96-62v214l-96-62H250z" fill="url(#navy)"/><rect x="230" y="188" width="34" height="186" rx="16" fill="#31A0DA"/><path d="M500 200h46c14 0 22 10 22 22v56c0 12-8 22-22 22h-46z" fill="#1B8AC4" opacity=".85"/></g><circle cx="600" cy="250" r="120" fill="none" stroke="#31A0DA" stroke-width="5" opacity="0.16"/><circle cx="600" cy="250" r="92" fill="none" stroke="#31A0DA" stroke-width="5" opacity="0.26"/><circle cx="600" cy="250" r="62" fill="none" stroke="#31A0DA" stroke-width="5" opacity="0.40"/><circle cx="600" cy="250" r="16" fill="#0F2645"/><g opacity=".95"><rect x="300" y="348" width="44" height="52" rx="10" fill="url(#blue)"/><rect x="360" y="316" width="44" height="84" rx="10" fill="url(#blue)"/><rect x="420" y="282" width="44" height="118" rx="10" fill="url(#blue)"/></g><path d="M296 300 L420 236 L516 200" stroke="#0F2645" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><circle cx="516" cy="200" r="10" fill="#0F2645"/></svg>

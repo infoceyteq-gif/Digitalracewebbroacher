@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://infoceyteq-gif.github.io/Digitalracewebbroacher/sitemap.xml
