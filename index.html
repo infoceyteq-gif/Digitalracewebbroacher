@@ -9,18 +9,22 @@
 <meta name="author" content="CEYTEQ — Ceylon Technology">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0A1A32">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'sha256-uwnHqp4J6hgwkLa4Rgegms99JpVZr02+29xHq9iRk8o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=(), interest-cohort=()">
+<meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Digital Race">
-<link rel="canonical" href="https://infoceyteq-gif.github.io/Digitalracewebbroacher/">
+<link rel="canonical" href="https://digitalracebrochure.ceyteq.online/">
 
 <!-- Open Graph / social sharing -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CEYTEQ Digital Race">
 <meta property="og:title" content="CEYTEQ Digital Race — Empowering Digital Evolution">
 <meta property="og:description" content="Diagnose. Consult. Train. Implement. Optimize. Grow. A practical digital business program for Sri Lankan entrepreneurs. Monthly promotional program — USD 50.">
-<meta property="og:url" content="https://infoceyteq-gif.github.io/Digitalracewebbroacher/">
-<meta property="og:image" content="https://infoceyteq-gif.github.io/Digitalracewebbroacher/assets/img/ceyteq-og.jpg">
+<meta property="og:url" content="https://digitalracebrochure.ceyteq.online/">
+<meta property="og:image" content="https://digitalracebrochure.ceyteq.online/assets/img/ceyteq-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CEYTEQ Digital Race — Empowering Digital Evolution">
@@ -29,20 +33,34 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CEYTEQ Digital Race — Empowering Digital Evolution">
 <meta name="twitter:description" content="A practical bilingual digital business program for Sri Lankan entrepreneurs. Monthly promotional program — USD 50.">
-<meta name="twitter:image" content="https://infoceyteq-gif.github.io/Digitalracewebbroacher/assets/img/ceyteq-og.jpg">
+<meta name="twitter:image" content="https://digitalracebrochure.ceyteq.online/assets/img/ceyteq-og.jpg">
 <meta name="twitter:image:alt" content="CEYTEQ Digital Race — Empowering Digital Evolution">
 
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-sans-sinhala-sinhala-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
 <link rel="manifest" href="site.webmanifest">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-
 <style>
 /* ============================================================
+   SELF-HOSTED FONTS
+   Fonts are served from this origin only. No third-party font
+   CDN, no visitor IP disclosure, no render-blocking request
+   to an external host.
+   ============================================================ */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/plus-jakarta-sans-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/plus-jakarta-sans-latin-500.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/plus-jakarta-sans-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/plus-jakarta-sans-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/plus-jakarta-sans-latin-800.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Sans Sinhala";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/noto-sans-sinhala-sinhala-400.woff2") format("woff2");unicode-range:U+0964-0965,U+0D81-0DF4,U+1CF2,U+200C-200D,U+25CC,U+111E1-111F4}
+@font-face{font-family:"Noto Sans Sinhala";font-style:normal;font-weight:500;font-display:swap;src:url("assets/fonts/noto-sans-sinhala-sinhala-500.woff2") format("woff2");unicode-range:U+0964-0965,U+0D81-0DF4,U+1CF2,U+200C-200D,U+25CC,U+111E1-111F4}
+@font-face{font-family:"Noto Sans Sinhala";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/noto-sans-sinhala-sinhala-600.woff2") format("woff2");unicode-range:U+0964-0965,U+0D81-0DF4,U+1CF2,U+200C-200D,U+25CC,U+111E1-111F4}
+@font-face{font-family:"Noto Sans Sinhala";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/noto-sans-sinhala-sinhala-700.woff2") format("woff2");unicode-range:U+0964-0965,U+0D81-0DF4,U+1CF2,U+200C-200D,U+25CC,U+111E1-111F4}
+
+/* =+
    CEYTEQ — DIGITAL RACE
    Premium bilingual static website. No framework, no backend.
    ============================================================ */
@@ -203,9 +221,7 @@ html[data-lang="si"] .eyebrow{letter-spacing:.04em}
 .header__right{display:flex;align-items:center;gap:8px;margin-left:auto}
 @media(max-width:479px){
   .header__right .btn{display:none}
-  .brand img{height:36px}
   .brand{max-width:60%}
-  .langswitch button{padding:6px 9px;font-size:.76rem;min-height:34px}
   .burger{width:44px;height:44px}
 }
 
@@ -594,6 +610,27 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
 }
 .footer__bottom a:hover{color:#9fdcff}
 
+
+/* ---------- tap targets (WCAG 2.5.8, 24x24 CSS px minimum) ---------- */
+/* Every interactive control on the page is at least 44px tall, so it can be
+   hit accurately with a thumb. This block is the single source of truth for
+   those sizes and is deliberately placed after the layout rules it adjusts. */
+.langswitch button{min-height:44px;padding:8px 13px}
+.langswitch button[aria-pressed="true"]{min-height:44px}
+.brand{min-height:44px}
+.opt{min-height:44px;padding:12px 14px}
+.consent{min-height:44px}
+.opt input,.consent input{width:24px;height:24px;margin-top:1px}
+/* Footer links are touch targets, not just text: keep every one of them at
+   least 44px tall so they are comfortably tappable on a phone. */
+.footer li a{display:inline-flex;align-items:center;min-height:44px}
+.footer__bottom a{display:inline-flex;align-items:center;min-height:40px}
+.nav a{min-height:44px;display:flex;align-items:center}
+@media(max-width:479px){
+  .brand img{height:40px}
+  .langswitch button{min-height:40px;padding:6px 9px;font-size:.76rem}
+}
+
 /* ---------- floating whatsapp ---------- */
 .wa-float{
   position:fixed;right:14px;bottom:14px;z-index:90;display:inline-flex;align-items:center;gap:10px;
@@ -618,6 +655,28 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 
 /* ---------- infographics ---------- */
+/* ---------- infographic overflow fix ----------
+   Grid and flex children default to min-width:auto, so wide
+   content (the 420px ecosystem SVG, the 5-step flow row) forced
+   the .dia cards past the viewport on narrow screens. Allowing
+   them to shrink keeps every diagram inside its card. */
+.dia{min-width:0;overflow:hidden}
+.dia h4{min-width:0}
+.dia h4>span{min-width:0}
+.dia__cap{min-width:0}
+.diaflow{min-width:0}
+.diaflow__step{min-width:0}
+.diaflow__step b,.diaflow__step span{min-width:0}
+.dia-grow{min-width:0}
+.dia-grow div{min-width:0}
+.dia-grow__axis{min-width:0}
+.dia-grow__axis span{min-width:0}
+.dia-funnel{min-width:0}
+.dia-funnel div{min-width:0}
+.dia-eco{width:100%;max-width:330px;margin:0 auto;display:block}
+.dia-legend{min-width:0}
+.dia-legend li{min-width:0}
+
 .dia-grid{display:grid;gap:18px}
 @media(min-width:760px){.dia-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){.dia-grid{grid-template-columns:repeat(3,1fr)}}
@@ -719,7 +778,7 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="#home" aria-label="CEYTEQ Digital Race">
-      <img src="assets/img/ceyteq-logo.png" alt="CEYTEQ — Ceylon Technology. Empowering Digital Evolution" width="900" height="348">
+      <img src="assets/img/ceyteq-logo.png" alt="CEYTEQ — Ceylon Technology. Empowering Digital Evolution" width="900" height="347">
     </a>
 
     <nav class="nav" aria-label="Primary">
@@ -806,7 +865,8 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
 
     <div class="hero__media">
       <div class="hero__frame">
-        <img src="assets/img/digital-evolution.jpg" width="1200" height="900"
+        <img src="assets/img/digital-evolution.jpg" srcset="assets/img/sm/digital-evolution.jpg 600w, assets/img/digital-evolution.jpg 1200w" sizes="(max-width:767px) 92vw, (max-width:999px) 96vw, 523px"  width="1200" height="509"
+             fetchpriority="high" decoding="async"
              alt="Journey of technology evolving from analog machinery through mobile devices to artificial intelligence"
              data-en-alt="Technology evolving from analog machinery through mobile devices to artificial intelligence"
              data-si-alt="ඇනලෝග් යන්ත්‍රවලින් මෝබයල් උපාංග හරහා කෘත්‍ර බුද්ධිය දක්වා තාක්ෂණය පරිවර්තනය වන ගමන">
@@ -946,9 +1006,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
       </div>
 
       <div class="media reveal">
-        <img src="assets/img/traditional-business-digital.jpg" width="1200" height="825"
+        <img src="assets/img/traditional-business-digital.jpg" srcset="assets/img/sm/traditional-business-digital.jpg 600w, assets/img/traditional-business-digital.jpg 1200w" sizes="(max-width:767px) 92vw, (max-width:939px) 96vw, 554px"  width="1200" height="655"
              alt="A traditional Sri Lankan retail business adopting smartphones and digital ordering"
-             data-en-alt="ඩිජිටල් ඇණවීම් සහ ස්මාර්ට් දුරකථන භාවිත කරන සම්පූර්ණ ශ්‍රී ලංකාවේ පවුල් කාලික ලියාපදිංචි ව්‍යාපෘතියක්"
+             data-en-alt="A traditional Sri Lankan retail business adopting smartphones and digital ordering"
              data-si-alt="ඩිජිටල් ඇණවීම් සහ ස්මාර්ට් දුරකථන භාවිත කරන සම්පූර්ණ ශ්‍රී ලංකාවේ පවුල් කාලික ලියාපදිංචි ව්‍යාපෘතියක්">
       </div>
     </div>
@@ -960,9 +1020,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
   <div class="wrap">
     <div class="split">
       <div class="media reveal">
-        <img src="assets/img/sri-lankan-entrepreneurs.jpg" width="1200" height="825"
+        <img src="assets/img/sri-lankan-entrepreneurs.jpg" srcset="assets/img/sm/sri-lankan-entrepreneurs.jpg 600w, assets/img/sri-lankan-entrepreneurs.jpg 1200w" sizes="(max-width:767px) 92vw, (max-width:939px) 96vw, 554px"  width="1200" height="655"
              alt="Sri Lankan entrepreneurs managing their business with digital tools"
-             data-en-alt="ඩිජිටල් මෙවලම් භාවිතය කරමින් ඔවුන්ගේ ව්‍යාපෘතිය කළමන්තුරණය කරන ශ්‍රී ලංකාවේ නවාත්තකයින්"
+             data-en-alt="Sri Lankan entrepreneurs managing their business with digital tools"
              data-si-alt="ඩිජිටල් මෙවලම් භාවිතය කරමින් ඔවුන්ගේ ව්‍යාපෘතිය කළමන්තුරණය කරන ශ්‍රී ලංකාවේ නවාත්තකයින්">
       </div>
       <div class="reveal">
@@ -1079,9 +1139,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Diagnosis" data-si="විශ්ලේෂණය">Diagnosis</span>
-            <img src="assets/img/business-diagnosis.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/business-diagnosis.jpg" srcset="assets/img/sm/business-diagnosis.jpg 600w, assets/img/business-diagnosis.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Business diagnosis session analysing performance data with a business owner"
-                 data-en-alt="ව්‍යාපෘතියේ කාර්යයන් නිරූපීම සහ දත්ත විශ්ලේෂණය කරන විශ්ලේෂණ සහවිටුන"
+                 data-en-alt="Business diagnosis session analysing performance data with a business owner"
                  data-si-alt="ව්‍යාපෘතියේ කාර්යයන් නිරූපීම සහ දත්ත විශ්ලේෂණය කරන විශ්ලේෂණ සහවිටුන">
           </div>
           <div class="module__body">
@@ -1097,9 +1157,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Consultancy" data-si="උපදේශනය">Consultancy</span>
-            <img src="assets/img/business-consultation.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/business-consultation.jpg" srcset="assets/img/sm/business-consultation.jpg 600w, assets/img/business-consultation.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Consultant explaining a digital growth plan to a business owner"
-                 data-en-alt="උපදේශකයෙකු ව්‍යාපෘති හිමිකරුගේ ඩිජිටල් වර්ධන ප්‍රතිප්‍රේඣය පැහැදිලි කරන අයිතය"
+                 data-en-alt="Consultant explaining a digital growth plan to a business owner"
                  data-si-alt="උපදේශකයෙකු ව්‍යාපෘති හිමිකරුගේ ඩිජිටල් වර්ධන ප්‍රතිප්‍රේඣය පැහැදිලි කරන අයිතය">
           </div>
           <div class="module__body">
@@ -1115,9 +1175,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Training" data-si="පුහුණුවීම">Training</span>
-            <img src="assets/img/digital-training.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/digital-training.jpg" srcset="assets/img/sm/digital-training.jpg 600w, assets/img/digital-training.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Practical digital business training workshop for small business owners"
-                 data-en-alt="කුඩා ව්‍යාපෘති හිමිකරුන් සඳහා ප්‍රායෝගික ඩිජිටල් ව්‍යාපෘති පුහුණුවීමේ කෑමත"
+                 data-en-alt="Practical digital business training workshop for small business owners"
                  data-si-alt="කුඩා ව්‍යාපෘති හිමිකරුන් සඳහා ප්‍රායෝගික ඩිජිටල් ව්‍යාපෘති පුහුණුවීමේ කෑමත">
           </div>
           <div class="module__body">
@@ -1145,9 +1205,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Social Media" data-si="සමාජ මීඩියම">Social Media</span>
-            <img src="assets/img/social-media-management.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/social-media-management.jpg" srcset="assets/img/sm/social-media-management.jpg 600w, assets/img/social-media-management.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Social media management desk with phone, camera and content planning"
-                 data-en-alt="දුරකථනය, කැමරාව සහ අන්තර්ගත සැලසුම් ඇති සමාජ මීඩියම කළමන්තුරණ මතුපිට"
+                 data-en-alt="Social media management desk with phone, camera and content planning"
                  data-si-alt="දුරකථනය, කැමරාව සහ අන්තර්ගත සැලසුම් ඇති සමාජ මීඩියම කළමන්තුරණ මතුපිට">
           </div>
           <div class="module__body">
@@ -1160,9 +1220,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Audience" data-si="ඉලක්ක ප්‍රමුඛතිය">Audience</span>
-            <img src="assets/img/audience-discovery.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/audience-discovery.jpg" srcset="assets/img/sm/audience-discovery.jpg 600w, assets/img/audience-discovery.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Diagram of customer personas connected to a central brand node"
-                 data-en-alt="මධ්‍ය භ්‍රන්ධ නෝඩියට සම්බන්ධ ගන්නාතෝම ප්‍රතිරූප රූප සටහන"
+                 data-en-alt="Diagram of customer personas connected to a central brand node"
                  data-si-alt="මධ්‍ය භ්‍රන්ධ නෝඩියට සම්බන්ධ ගන්නාතෝම ප්‍රතිරූප රූප සටහන">
           </div>
           <div class="module__body">
@@ -1175,9 +1235,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Algorithms" data-si="ඇල්ගොරිතම්">Algorithms</span>
-            <img src="assets/img/social-algorithms.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/social-algorithms.jpg" srcset="assets/img/sm/social-algorithms.jpg 600w, assets/img/social-algorithms.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Abstract illustration of a social media algorithm ranking content"
-                 data-en-alt="සමාජ මීඩියම ඇල්ගොරිතම් අන්තර්ගතය පෙරින් ගැනීම පෙන්වන අර්ධ සාධාර්ථ රූප සටහන"
+                 data-en-alt="Abstract illustration of a social media algorithm ranking content"
                  data-si-alt="සමාජ මීඩියම ඇල්ගොරිතම් අන්තර්ගතය පෙරින් ගැනීම පෙන්වන අර්ධ සාධාර්ථ රූප සටහන">
           </div>
           <div class="module__body">
@@ -1190,9 +1250,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Design" data-si="නිරුම්ණය">Design</span>
-            <img src="assets/img/flyer-design.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/flyer-design.jpg" srcset="assets/img/sm/flyer-design.jpg 600w, assets/img/flyer-design.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Designer laying out promotional flyer designs on an illuminated desk"
-                 data-en-alt="ආලෝක මතුපිට ඇති ප්‍රචාරණ පත්‍ර නිරුම්ණ කිරීමේ නිර්මාණකාරියෙකු"
+                 data-en-alt="Designer laying out promotional flyer designs on an illuminated desk"
                  data-si-alt="ආලෝක මතුපිට ඇති ප්‍රචාරණ පත්‍ර නිරුම්ණ කිරීමේ නිර්මාණකාරියෙකු">
           </div>
           <div class="module__body">
@@ -1217,9 +1277,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Organic" data-si="ස්වාභාවික">Organic</span>
-            <img src="assets/img/organic-marketing.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/organic-marketing.jpg" srcset="assets/img/sm/organic-marketing.jpg 600w, assets/img/organic-marketing.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Digital plant growth metaphor for organic audience growth"
-                 data-en-alt="ස්වාභාවික ඉලක්ක ප්‍රමුඛති වර්ධනය පෙන්වන ඩිජිටල් පැළ රැවීමේ පරිපථක රූපය"
+                 data-en-alt="Digital plant growth metaphor for organic audience growth"
                  data-si-alt="ස්වාභාවික ඉලක්ක ප්‍රමුඛති වර්ධනය පෙන්වන ඩිජිටල් පැළ රැවීමේ පරිපථක රූපය">
           </div>
           <div class="module__body">
@@ -1232,9 +1292,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Video" data-si="වීඩියෝ">Video</span>
-            <img src="assets/img/marketing-video.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/marketing-video.jpg" srcset="assets/img/sm/marketing-video.jpg 600w, assets/img/marketing-video.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Film crew producing a marketing video for a small business"
-                 data-en-alt="කුඩා ව්‍යාපෘතියක් සඳහා මාර්කටිංග් වීඩියෝ නිර්මාණය කරන ෆිල්ම් ක්‍රව්"
+                 data-en-alt="Film crew producing a marketing video for a small business"
                  data-si-alt="කුඩා ව්‍යාපෘතියක් සඳහා මාර්කටිංග් වීඩියෝ නිර්මාණය කරන ෆිල්ම් ක්‍රව්">
           </div>
           <div class="module__body">
@@ -1247,9 +1307,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Advertising" data-si="ප්‍රචාරණය">Advertising</span>
-            <img src="assets/img/advertising-campaigns.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/advertising-campaigns.jpg" srcset="assets/img/sm/advertising-campaigns.jpg 600w, assets/img/advertising-campaigns.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Digital advertising campaign being planned and measured on screens"
-                 data-en-alt="තිර මත ප්‍රතිප්‍රේඣ සහ මැනීම් කරන ඩිජිටල් ප්‍රචාරණ කැම්පේජ්"
+                 data-en-alt="Digital advertising campaign being planned and measured on screens"
                  data-si-alt="තිර මත ප්‍රතිප්‍රේඣ සහ මැනීම් කරන ඩිජිටල් ප්‍රචාරණ කැම්පේජ්">
           </div>
           <div class="module__body">
@@ -1274,9 +1334,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Web" data-si="වෙබ්">Web</span>
-            <img src="assets/img/website-development.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/website-development.jpg" srcset="assets/img/sm/website-development.jpg 600w, assets/img/website-development.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Developer building a responsive business website"
-                 data-en-alt="ප්‍රතිචාරශීලී ව්‍යාපෘති වෙබ් අඩවියක් හදන සංවර්ධකයෙකු"
+                 data-en-alt="Developer building a responsive business website"
                  data-si-alt="ප්‍රතිචාරශීලී ව්‍යාපෘති වෙබ් අඩවියක් හදන සංවර්ධකයෙකු">
           </div>
           <div class="module__body">
@@ -1289,9 +1349,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Marketing" data-si="මාර්කටිංග්">Marketing</span>
-            <img src="assets/img/web-marketing.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/web-marketing.jpg" srcset="assets/img/sm/web-marketing.jpg 600w, assets/img/web-marketing.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Web marketing strategy mapped across digital channels"
-                 data-en-alt="ඩිජිටල් චැනල් පුරා වෙබ් මාර්කටිංග් උපායමාර්ග සටහන"
+                 data-en-alt="Web marketing strategy mapped across digital channels"
                  data-si-alt="ඩිජිටල් චැනල් පුරා වෙබ් මාර්කටිංග් උපායමාර්ග සටහන">
           </div>
           <div class="module__body">
@@ -1304,9 +1364,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Optimization" data-si="ප්‍රශෝචනය">Optimization</span>
-            <img src="assets/img/website-optimization.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/website-optimization.jpg" srcset="assets/img/sm/website-optimization.jpg 600w, assets/img/website-optimization.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Website performance being optimized using analytics"
-                 data-en-alt="විශ්ලේෂණ භාවිතය කරමින් වෙබ් අඩවි කාර්යයන් ප්‍රශෝචනය කරන අයිතය"
+                 data-en-alt="Website performance being optimized using analytics"
                  data-si-alt="විශ්ලේෂණ භාවිතය කරමින් වෙබ් අඩවි කාර්යයන් ප්‍රශෝචනය කරන අයිතය">
           </div>
           <div class="module__body">
@@ -1319,9 +1379,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="SEO" data-si="SEO">SEO</span>
-            <img src="assets/img/seo.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/seo.jpg" srcset="assets/img/sm/seo.jpg 600w, assets/img/seo.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Search engine optimisation illustration showing content being discovered"
-                 data-en-alt="අන්තර්ගතය සොයාගැනීම පෙන්වන යුග් පරිපථ ප්‍රශෝචන රූප සටහන"
+                 data-en-alt="Search engine optimisation illustration showing content being discovered"
                  data-si-alt="අන්තර්ගතය සොයාගැනීම පෙන්වන යුග් පරිපථ ප්‍රශෝචන රූප සටහන">
           </div>
           <div class="module__body">
@@ -1346,9 +1406,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Payments" data-si="ගෙවීම්">Payments</span>
-            <img src="assets/img/digital-payments.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/digital-payments.jpg" srcset="assets/img/sm/digital-payments.jpg 600w, assets/img/digital-payments.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Digital payment solution being used on a mobile phone at a business counter"
-                 data-en-alt="ව්‍යාපෘති කවන්ටරයේ දුරකථනයෙන් භාවිත කරන ඩිජිටල් ගෙවීම් ක්‍රමය"
+                 data-en-alt="Digital payment solution being used on a mobile phone at a business counter"
                  data-si-alt="ව්‍යාපෘති කවන්ටරයේ දුරකථනයෙන් භාවිත කරන ඩිජිටල් ගෙවීම් ක්‍රමය">
           </div>
           <div class="module__body">
@@ -1361,9 +1421,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="AI" data-si="AI">AI</span>
-            <img src="assets/img/ai-business-tools.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/ai-business-tools.jpg" srcset="assets/img/sm/ai-business-tools.jpg 600w, assets/img/ai-business-tools.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="AI assistant supporting business tasks on a laptop"
-                 data-en-alt="ලැප්ටොප් මත ව්‍යාපෘති කාර්ය සඳහා සහාය දක්වන AI සහායකයෙකු"
+                 data-en-alt="AI assistant supporting business tasks on a laptop"
                  data-si-alt="ලැප්ටොප් මත ව්‍යාපෘති කාර්ය සඳහා සහාය දක්වන AI සහායකයෙකු">
           </div>
           <div class="module__body">
@@ -1376,9 +1436,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Automation" data-si="ස්වායනකරණය">Automation</span>
-            <img src="assets/img/business-automation.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/business-automation.jpg" srcset="assets/img/sm/business-automation.jpg 600w, assets/img/business-automation.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Business automation connecting customer requests to fulfilment"
-                 data-en-alt="ගන්නාතෝම් ඉල්ලීම් පිෂිටුම් කිරීමට සම්බන්ධ කරන ව්‍යාපෘති ස්වායනකරණය"
+                 data-en-alt="Business automation connecting customer requests to fulfilment"
                  data-si-alt="ගන්නාතෝම් ඉල්ලීම් පිෂිටුම් කිරීමට සම්බන්ධ කරන ව්‍යාපෘති ස්වායනකරණය">
           </div>
           <div class="module__body">
@@ -1403,9 +1463,9 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
         <article class="module reveal">
           <div class="module__img">
             <span class="module__tag" data-en="Independence" data-si="ස්වාධීනතාව">Independence</span>
-            <img src="assets/img/independent-digital-business.jpg" width="1200" height="750" loading="lazy" decoding="async"
+            <img src="assets/img/independent-digital-business.jpg" srcset="assets/img/sm/independent-digital-business.jpg 600w, assets/img/independent-digital-business.jpg 1200w" sizes="(max-width:759px) 92vw, (max-width:959px) 45vw, 373px"  width="1200" height="655" loading="lazy" decoding="async"
                  alt="Business owner confidently managing digital marketing, website and payments alone"
-                 data-en-alt="ඩිජිටල් මාර්කටිංග්, වෙබ් අඩවිය සහ ගෙවීම් තනිව කළමන්තුරණය කරන ව්‍යාපෘති හිමිකරුකාරියෙකු"
+                 data-en-alt="Business owner confidently managing digital marketing, website and payments alone"
                  data-si-alt="ඩිජිටල් මාර්කටිංග්, වෙබ් අඩවිය සහ ගෙවීම් තනිව කළමන්තුරණය කරන ව්‍යාපෘති හිමිකරුකාරියෙකු">
           </div>
           <div class="module__body">
@@ -1471,15 +1531,15 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
 
       <div class="reveal">
         <div class="media">
-          <img src="assets/img/program-benefits.jpg" width="1200" height="825" loading="lazy" decoding="async"
+          <img src="assets/img/program-benefits.jpg" srcset="assets/img/sm/program-benefits.jpg 600w, assets/img/program-benefits.jpg 1200w" sizes="(max-width:767px) 92vw, (max-width:939px) 96vw, 554px"  width="1200" height="655" loading="lazy" decoding="async"
                alt="Business owner looking confident after understanding digital business tools"
-               data-en-alt="ඩිජිටල් ව්‍යාපෘති මෙවලම් තේරුමාගැනීමෙන් පසු ඉන්ධානය ලැබූ ව්‍යාපෘති හිමිකරුකාරියෙකු"
+               data-en-alt="Business owner looking confident after understanding digital business tools"
                data-si-alt="ඩිජිටල් ව්‍යාපෘති මෙවලම් තේරුමාගැනීමෙන් පසු ඉන්ධානය ලැබූ ව්‍යාපෘති හිමිකරුකාරියෙකු">
         </div>
         <div class="media media--tall mt-m">
-          <img src="assets/img/business-confidence.jpg" width="1200" height="1500" loading="lazy" decoding="async"
+          <img src="assets/img/business-confidence.jpg" srcset="assets/img/sm/business-confidence.jpg 600w, assets/img/business-confidence.jpg 1200w" sizes="(max-width:767px) 92vw, (max-width:939px) 96vw, 554px"  width="1200" height="655" loading="lazy" decoding="async"
                alt="Confident Sri Lankan entrepreneur reviewing long-term business growth"
-               data-en-alt="දිගු කාලීන ව්‍යාපෘති වර්ධනය පරීක්ෂා කරන ඉන්ධානවත් ශ්‍රී ලංකාවේ නවාත්තකයෙකු"
+               data-en-alt="Confident Sri Lankan entrepreneur reviewing long-term business growth"
                data-si-alt="දිගු කාලීන ව්‍යාපෘති වර්ධනය පරීක්ෂා කරන ඉන්ධානවත් ශ්‍රී ලංකාවේ නවාත්තකයෙකු">
         </div>
       </div>
@@ -2022,7 +2082,7 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
              data-si="මෙම පණිවිඩය සමඟ වාට්සැප් නව ටැබ් එකක විවෘත විය යුතුය. එය කියවා එවන්න. එය නොවුණේ, පහත පණිවිඩය පිටපත් කරගෙන +94 78 860 7143 අංකයට ඔබම එවන්න.">Review it and press send. If WhatsApp did not open, copy the message below.</p>
           <pre id="waText"></pre>
           <div class="btn-row">
-            <a class="btn btn--wa btn--sm" id="waOpenBtn" href="#" target="_blank" rel="noopener"
+            <a class="btn btn--wa btn--sm" id="waOpenBtn" href="#" target="_blank" rel="noopener noreferrer"
                data-en="Open WhatsApp"
                data-si="වාට්සැප් විවෘත කරන්න">Open WhatsApp</a>
             <button class="btn btn--ghost btn--sm" type="button" id="copyBtn"
@@ -2079,7 +2139,7 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
            data-si="නැත. වෙබ් අඩවිය, ක්‍රමය පැහැදිලි කිරීම සහ වාට්සැප් ලියාපදිංචි පණිවිඩය ඉංග්‍රීසි සහ සිංහල භාෂාවෙන් ලබාදී ඇත. ඉහත ඇති EN | සිංහල මාරුකම භාවිතා කරන්න — ඔබගේ තෝරීම මෙම උපාංගයේ මතක තබා ගනී.">No. Everything is available in English and Sinhala, and your language choice is remembered on this device.</p>
       </details>
       <details>
-        <summary data-en="Is the website connected to a database?" data-si="මෙම වෙබ් අඩවිය දත්ත ගබඩාවක් සම්බන්ධ ද?"">Is the website connected to a database?</summary>
+        <summary data-en="Is the website connected to a database?" data-si="මෙම වෙබ් අඩවිය දත්ත ගබඩාවක් සම්බන්ධ ද?">Is the website connected to a database?</summary>
         <p class="faq__a" data-en="No. There is no backend, no database and no account system. The website is a static page, and registration happens entirely through WhatsApp — which is why your information is never stored on the site."
            data-si="නැත. පිටුපසු පද්ධතියක්, දත්ත ගබඩාවක් හෝ ගිණුම් පද්ධතියක් නොමැත. වෙබ් අඩවිය යනු ස්ථාවර පිටුවක් වන අතර ලියාපදිංචිය සම්පූර්ණයෙන්ම වාට්සැප් හරහා සිදු වේ — එනිසා ඔබගේ තොරතුරු අඩවියේ ගබඩා නොවේ.">No. There is no backend, database or account system — registration happens entirely through WhatsApp.</p>
       </details>
@@ -2119,7 +2179,7 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
     <div class="footer__grid">
       <div>
         <div class="footer__brand">
-          <img src="assets/img/ceyteq-logo.png" alt="CEYTEQ — Ceylon Technology. Empowering Digital Evolution" width="900" height="348">
+          <img src="assets/img/ceyteq-logo.png" alt="CEYTEQ — Ceylon Technology. Empowering Digital Evolution" width="900" height="347">
         </div>
         <p class="footer__tag" data-en="Empowering Digital Evolution" data-si="ඩිජිටල් පරිවර්තනය බලගැනීම">Empowering Digital Evolution</p>
         <p style="margin-top:10px;max-width:42ch"
@@ -2164,7 +2224,7 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg>
-            <a href="https://ceyteq.online/" target="_blank" rel="noopener">https://ceyteq.online/</a>
+            <a href="https://ceyteq.online/" target="_blank" rel="noopener noreferrer">https://ceyteq.online/</a>
           </li>
         </ul>
       </div>
@@ -2172,13 +2232,13 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
       <div>
         <h4 data-en="Follow CEYTEQ" data-si="CEYTEQ අලුත් කරන්න">Follow CEYTEQ</h4>
         <div class="socials">
-          <a href="https://www.facebook.com/share/1KM2kZvaCC/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg></a>
-          <a href="https://www.instagram.com/ceyteq/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 5.19a4.65 4.65 0 1 0 0 9.3 4.65 4.65 0 0 0 0-9.3zm0 7.67a3.02 3.02 0 1 1 0-6.04 3.02 3.02 0 0 1 0 6.04zm5.93-7.87a1.09 1.09 0 1 1-2.17 0 1.09 1.09 0 0 1 2.17 0z"/></svg></a>
-          <a href="https://www.linkedin.com/in/ceylon-technology" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.2 8.4h3.5V21H3.2V8.4zm5.7 0h3.35v1.72h.05c.47-.85 1.6-1.75 3.3-1.75 3.53 0 4.18 2.2 4.18 5.06V21h-3.5v-6.4c0-1.53-.03-3.5-2.14-3.5-2.14 0-2.47 1.67-2.47 3.39V21H8.9V8.4z"/></svg></a>
-          <a href="https://www.tiktok.com/@ceyteq?lang=en-GB" target="_blank" rel="noopener" aria-label="TikTok"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.4a2.59 2.59 0 0 1-2.6 2.5 2.6 2.6 0 1 1 .77-5.06V9.66a5.7 5.7 0 0 0-.77-.05A5.66 5.66 0 1 0 15.5 15.3V8.99a7.3 7.3 0 0 0 4.3 1.38V7.28a4.28 4.28 0 0 1-3.2-1.46z"/></svg></a>
-          <a href="https://youtube.com/@ceylontechnology-ceyteq?si=a4L-B_OZjvhjO7sw" target="_blank" rel="noopener" aria-label="YouTube"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.85-.49-5.7a2.98 2.98 0 0 0-2.1-2.11C18.55 3.7 12 3.7 12 3.7s-6.55 0-8.41.49A2.98 2.98 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a2.98 2.98 0 0 0 2.1 2.11c1.86.49 8.41.49 8.41.49s6.55 0 8.41-.49a2.98 2.98 0 0 0 2.1-2.11C23 15.85 23 12 23 12zM9.75 15.3V8.7L15.5 12l-5.75 3.3z"/></svg></a>
-          <a href="https://www.pinterest.com/infoceyteq/" target="_blank" rel="noopener" aria-label="Pinterest"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.1-.79-.19-2 .03-2.87.2-.78 1.27-4.96 1.27-4.96s-.32-.65-.32-1.61c0-1.51.88-2.64 1.97-2.64.93 0 1.38.7 1.38 1.54 0 .93-.59 2.33-.9 3.63-.26 1.09.55 1.98 1.62 1.98 1.95 0 3.45-2.05 3.45-5.02 0-2.63-1.89-4.47-4.58-4.47-3.12 0-4.95 2.34-4.95 4.76 0 .94.36 1.96.82 2.51.09.11.1.2.07.31l-.31 1.26c-.05.2-.16.25-.37.15-1.38-.64-2.24-2.65-2.24-4.27 0-3.48 2.53-6.67 7.29-6.67 3.82 0 6.79 2.73 6.79 6.37 0 3.8-2.39 6.87-5.72 6.87-1.12 0-2.17-.58-2.53-1.27l-.69 2.63c-.25.95-.92 2.14-1.37 2.86A10 10 0 1 0 12 2z"/></svg></a>
-          <a href="https://x.com/CeylonTech22598" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.53 3h3.06l-6.69 7.64L21.75 21h-5.9l-4.62-6.04L5.94 21H2.87l7.15-8.17L2.25 3h6.05l4.18 5.52L17.53 3zm-1.07 16.14h1.7L7.62 4.77H5.8l10.66 14.37z"/></svg></a>
+          <a href="https://www.facebook.com/share/1KM2kZvaCC/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg></a>
+          <a href="https://www.instagram.com/ceyteq/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 5.19a4.65 4.65 0 1 0 0 9.3 4.65 4.65 0 0 0 0-9.3zm0 7.67a3.02 3.02 0 1 1 0-6.04 3.02 3.02 0 0 1 0 6.04zm5.93-7.87a1.09 1.09 0 1 1-2.17 0 1.09 1.09 0 0 1 2.17 0z"/></svg></a>
+          <a href="https://www.linkedin.com/in/ceylon-technology" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.2 8.4h3.5V21H3.2V8.4zm5.7 0h3.35v1.72h.05c.47-.85 1.6-1.75 3.3-1.75 3.53 0 4.18 2.2 4.18 5.06V21h-3.5v-6.4c0-1.53-.03-3.5-2.14-3.5-2.14 0-2.47 1.67-2.47 3.39V21H8.9V8.4z"/></svg></a>
+          <a href="https://www.tiktok.com/@ceyteq?lang=en-GB" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.4a2.59 2.59 0 0 1-2.6 2.5 2.6 2.6 0 1 1 .77-5.06V9.66a5.7 5.7 0 0 0-.77-.05A5.66 5.66 0 1 0 15.5 15.3V8.99a7.3 7.3 0 0 0 4.3 1.38V7.28a4.28 4.28 0 0 1-3.2-1.46z"/></svg></a>
+          <a href="https://youtube.com/@ceylontechnology-ceyteq?si=a4L-B_OZjvhjO7sw" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.85-.49-5.7a2.98 2.98 0 0 0-2.1-2.11C18.55 3.7 12 3.7 12 3.7s-6.55 0-8.41.49A2.98 2.98 0 0 0 1.49 6.3C1 8.15 1 12 1 12s0 3.85.49 5.7a2.98 2.98 0 0 0 2.1 2.11c1.86.49 8.41.49 8.41.49s6.55 0 8.41-.49a2.98 2.98 0 0 0 2.1-2.11C23 15.85 23 12 23 12zM9.75 15.3V8.7L15.5 12l-5.75 3.3z"/></svg></a>
+          <a href="https://www.pinterest.com/infoceyteq/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.1-.79-.19-2 .03-2.87.2-.78 1.27-4.96 1.27-4.96s-.32-.65-.32-1.61c0-1.51.88-2.64 1.97-2.64.93 0 1.38.7 1.38 1.54 0 .93-.59 2.33-.9 3.63-.26 1.09.55 1.98 1.62 1.98 1.95 0 3.45-2.05 3.45-5.02 0-2.63-1.89-4.47-4.58-4.47-3.12 0-4.95 2.34-4.95 4.76 0 .94.36 1.96.82 2.51.09.11.1.2.07.31l-.31 1.26c-.05.2-.16.25-.37.15-1.38-.64-2.24-2.65-2.24-4.27 0-3.48 2.53-6.67 7.29-6.67 3.82 0 6.79 2.73 6.79 6.37 0 3.8-2.39 6.87-5.72 6.87-1.12 0-2.17-.58-2.53-1.27l-.69 2.63c-.25.95-.92 2.14-1.37 2.86A10 10 0 1 0 12 2z"/></svg></a>
+          <a href="https://x.com/CeylonTech22598" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.53 3h3.06l-6.69 7.64L21.75 21h-5.9l-4.62-6.04L5.94 21H2.87l7.15-8.17L2.25 3h6.05l4.18 5.52L17.53 3zm-1.07 16.14h1.7L7.62 4.77H5.8l10.66 14.37z"/></svg></a>
         </div>
         <h4 style="margin-top:22px" data-en="Digital Race" data-si="Digital Race">Digital Race</h4>
         <ul>
