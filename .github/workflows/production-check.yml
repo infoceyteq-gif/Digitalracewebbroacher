@@ -32,18 +32,24 @@ jobs:
       - name: Check HTTP -> HTTPS redirect, TLS, headers and content
         env:
           HOST: digitalracebrochure.ceyteq.online
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -u
           fail=0
           summary="$GITHUB_STEP_SUMMARY"
+          report="$RUNNER_TEMP/production-check.md"
           tmp=$(mktemp -d)
           trap 'rm -rf "$tmp"' EXIT
 
           check() {  # check <ok|fail|info> <label> <detail>
+            local row
+            row=$(printf '| %s | %s |' "$2" "$3")
+            printf '%s\n' "$row" >> "$summary"
+            printf '%s\n' "$row" >> "$report"
             case "$1" in
-              ok)   printf '| %s | %s |\n' "$2" "$3" >> "$summary"; echo "PASS  $2 - $3" ;;
-              info) printf '| %s | %s |\n' "$2" "$3" >> "$summary"; echo "INFO  $2 - $3" ;;
-              *)    printf '| %s | %s |\n' "$2" "$3" >> "$summary"; echo "FAIL  $2 - $3"; fail=1 ;;
+              ok)   echo "PASS  $2 - $3" ;;
+              info) echo "INFO  $2 - $3" ;;
+              *)    echo "FAIL  $2 - $3"; fail=1 ;;
             esac
           }
 
@@ -52,7 +58,7 @@ jobs:
             echo
             echo "| Check | Result |"
             echo "|---|---|"
-          } > "$summary"
+          } | tee "$summary" "$report"
 
           echo "### 1. Server-side HTTP -> HTTPS redirect"
           curl -sS -o /dev/null -D "$tmp/http.head" --max-time 30 "http://$HOST/" || true
@@ -88,7 +94,7 @@ jobs:
             echo '```'
             echo
             echo "</details>"
-          } >> "$summary"
+          } | tee -a "$summary" -a "$report"
 
           # GitHub Pages serves a fixed header set and offers no way to add
           # custom ones, so the site's security policy is declared with
@@ -159,32 +165,37 @@ jobs:
             else
               echo "**PRODUCTION CHECK FAILED**"
             fi
-          } >> "$summary"
+          } | tee -a "$summary" -a "$report"
 
           echo
           if [ "$fail" -eq 0 ]; then
             echo "PRODUCTION CHECK PASSED"
           else
-            echo "PRODUCTION CHECK FAILED"; exit 1
+            echo "PRODUCTION CHECK FAILED"
           fi
 
-      # The job summary is only rendered in the GitHub web UI, so the same
-      # evidence is published as a comment on the commit.  That makes the
-      # live verification readable from anywhere - including from a build
-      # environment that cannot reach the runner's log archive.
-      - name: Publish the evidence on the commit
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -u
-          body=$(cat "$GITHUB_STEP_SUMMARY")
-          # replace the report of a previous run on the same commit
-          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" --paginate \
-            -q '.[] | select(.body | startswith("### Production check")) | .id' > /tmp/old.txt || true
-          while read -r id; do
-            [ -n "$id" ] || continue
-            gh api -X DELETE "repos/$GITHUB_REPOSITORY/comments/$id" >/dev/null 2>&1 || true
-          done < /tmp/old.txt
-          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" \
-            -f body="$body" --jq '.html_url'
+          # The job summary is only rendered in the GitHub web UI, so the same
+          # evidence is published as a comment on the commit.  That makes the
+          # live verification readable from anywhere - including from a build
+          # environment that cannot reach the runner's log archive.
+          echo
+          echo "### Publishing the evidence on the commit"
+          if gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" --paginate \
+               -q '.[] | select(.body | startswith("### Production check")) | .id' > "$tmp/old.txt" 2>&1; then
+            while read -r id; do
+              [ -n "$id" ] || continue
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/comments/$id" >/dev/null 2>&1 || true
+            done < "$tmp/old.txt"
+          fi
+          if url=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" \
+                     -F body=@"$report" --jq '.html_url' 2>&1); then
+            echo "published: $url"
+          else
+            echo "could not publish the report:"
+            echo "$url" | head -20
+            fail=1
+          fi
+
+          if [ "$fail" -ne 0 ]; then
+            echo "PRODUCTION CHECK FAILED"; exit 1
+          fi
