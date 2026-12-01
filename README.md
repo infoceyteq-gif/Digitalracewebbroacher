@@ -75,7 +75,7 @@ The site is deployed from `main` / root of
 2. **Settings → Pages** → *Deploy from a branch* → `main` / `/ (root)`.
 3. **Custom domain** — `digitalracebrochure.ceyteq.online` (the `CNAME` file in the
    repository root carries this).
-4. **Enforce HTTPS** — enabled through the Pages API.
+4. **Enforce HTTPS** — see §12; still to be switched on by the repository owner.
 
 DNS for the custom domain:
 
@@ -215,8 +215,13 @@ Every CTA opens the same official number with a pre-written, language-aware mess
 
 > **Note on GitHub Pages:** GitHub Pages does not support custom HTTP response
 > headers, so `Strict-Transport-Security` and `X-Frame-Options` cannot be added by
-> the site itself. The policy is therefore delivered as a `<meta>` CSP. HTTPS
-> enforcement is provided by the platform (see §9).
+> the site itself. The policy is therefore delivered as a `<meta>` CSP.
+>
+> Because GitHub Pages serves plaintext HTTP until the repository's
+> **Enforce HTTPS** switch is turned on, the site ships its own client-side
+> HTTP -> HTTPS redirect as the first script in `<head>`. It fires before the
+> page renders, so no visitor ever stays on a plaintext page. Loopback hosts are
+> exempt so that `python3 -m http.server` keeps working locally.
 
 ---
 
@@ -272,7 +277,7 @@ descriptor derived from its real layout container, so a phone never downloads th
 | Live URL | `https://digitalracebrochure.ceyteq.online/` |
 | Pages source | `main` / root, public, `built` |
 | Certificate | Approved for the custom domain, valid to **2027-03-01** |
-| HTTPS enforcement | **Enabled** (`https_enforced = true`) |
+| HTTPS redirect | Client-side HTTP -> HTTPS redirect is live and verified. The platform-level **Enforce HTTPS** switch is still off (see §12) |
 | Canonical / OG / Twitter / robots / sitemap | All point at the custom domain |
 | Rollback point | Git tag `rollback/pre-security-audit-2026-12-01` |
 
@@ -332,7 +337,21 @@ sizes, image loading, floating-button occlusion and console/page errors.
 
 ---
 
-## 12. Contact
+## 12. Remaining hosting / configuration items
+
+These are **not** code defects — they are account settings that must be changed
+by the repository owner. They cannot be changed from a build.
+
+| # | Item | Why it matters | How to do it |
+|---|---|---|---|
+| 1 | **Pages → Enforce HTTPS** is still off | The certificate for `digitalracebrochure.ceyteq.online` is approved and valid to 2027-03-01, but until this switch is on, GitHub Pages answers `http://` with `200` instead of redirecting to `https://`. The site now redirects client-side, so visitors still land on HTTPS — but the platform-level redirect and the `Strict-Transport-Security` header only appear once the switch is on. | Repository → **Settings** → **Pages** → tick **Enforce HTTPS**. Or `PUT /repos/{owner}/{repo}/pages` with `https_enforced: true` using a token with repository administration permission. |
+| 2 | **Strict-Transport-Security** | GitHub Pages sends no HSTS header for custom domains and does not allow custom response headers. | Added automatically by GitHub once item 1 is enabled. |
+
+Everything else in this repository is complete and verified.
+
+---
+
+## 13. Contact
 
 **CEYTEQ — Ceylon Technology**
 Empowering Digital Evolution
