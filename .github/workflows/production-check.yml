@@ -22,7 +22,7 @@ on:
     - cron: '23 6 * * 1'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   verify:
@@ -167,3 +167,24 @@ jobs:
           else
             echo "PRODUCTION CHECK FAILED"; exit 1
           fi
+
+      # The job summary is only rendered in the GitHub web UI, so the same
+      # evidence is published as a comment on the commit.  That makes the
+      # live verification readable from anywhere - including from a build
+      # environment that cannot reach the runner's log archive.
+      - name: Publish the evidence on the commit
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          body=$(cat "$GITHUB_STEP_SUMMARY")
+          # replace the report of a previous run on the same commit
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" --paginate \
+            -q '.[] | select(.body | startswith("### Production check")) | .id' > /tmp/old.txt || true
+          while read -r id; do
+            [ -n "$id" ] || continue
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/comments/$id" >/dev/null 2>&1 || true
+          done < /tmp/old.txt
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" \
+            -f body="$body" --jq '.html_url'
