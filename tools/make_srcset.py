@@ -27,23 +27,30 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, 'assets', 'img')
 
 # (directory, target width)
-TIERS = [('xs', 400), ('sm', 600), ('md', 800)]
+#
+# The 1200w tier only exists for the photographs whose master is wider than
+# 1200 px - the tier generator skips any target that is not smaller than the
+# master, so the twenty-one 1200 px masters keep their 400/600/800 ladder and
+# the four enlarged photographs gain 400/600/800/1200 plus their master.
+TIERS = [('xs', 400), ('sm', 600), ('md', 800), ('lg', 1200)]
 
 # Images that must not be offered the 400w candidate.
 #
-# Both are drawn with `object-fit: cover` into a box whose aspect ratio is much
-# narrower than the source's, so the browser has to scale the source up to
-# cover the box height:
-#   digital-evolution.jpg    1200x509 source in a 4/3 box   (1.77x cover factor)
-#   business-confidence.jpg  1200x655 source in a 4/5 box   (2.29x cover factor)
+# The rule: an image drawn with `object-fit: cover` into a box whose aspect
+# ratio differs from the source's has to be scaled UP to cover the box, and
+# that cover factor multiplies the source width the box really needs.  When
+# the factor is high, a 400w candidate leaves the image visibly soft.
 #
-# That factor multiplies the source width the box really needs, so a 400w
-# candidate leaves them visibly soft on a DPR-1 screen (measured magnification
-# 1.23-1.94 instead of 0.82-1.29).  Every other image has a cover factor of
-# 1.15-1.26 and stays sharp on the 400w variant, which is where the tier pays
-# for itself: a .g3/.g4 grid cell is only 238-365 CSS px wide, so a DPR-1
-# screen was downloading the 600w variant for a 268 px box.
-NO_XS = {'digital-evolution.jpg', 'business-confidence.jpg'}
+#   cover factor = source ratio / box ratio
+#   .media 16/11 box   vs 1.83 source  -> 1.26
+#   .module__img 16/10 box vs 1.83    -> 1.15
+#
+# The two images that used to break this rule - the 4/3 hero frame and the
+# 4/5 "business confidence" media - were re-rendered at their display aspect
+# ratio, so their cover factor is now 1.00 and the 400w tier is safe for
+# them as well.  The set is kept as the place to record any future image
+# that has to be excluded.
+NO_XS = set()
 
 made = []
 
@@ -83,6 +90,12 @@ s = io.open(p, encoding='utf-8').read()
 count = 0
 
 
+def master_size(fn):
+    """Intrinsic size of the master file - not every master is 1200 px."""
+    with Image.open(os.path.join(IMG, fn)) as im:
+        return im.size
+
+
 def add_srcset(m):
     global count
     tag = m.group(0)
@@ -92,23 +105,30 @@ def add_srcset(m):
     fn = sm.group(1)
     if fn == 'ceyteq-og.jpg':
         return tag
-    if 'srcset=' in tag:
-        # already wired - rebuild the candidate list from scratch
-        if fn in NO_XS:
-            srcset = ('srcset="assets/img/sm/%s 600w, assets/img/md/%s 800w, '
-                       'assets/img/%s 1200w"' % (fn, fn, fn))
-        else:
-            srcset = ('srcset="assets/img/xs/%s 400w, assets/img/sm/%s 600w, '
-                       'assets/img/md/%s 800w, assets/img/%s 1200w"'
-                       % (fn, fn, fn, fn))
-        new_tag = re.sub(r'srcset="[^"]*"', srcset, tag)
-        if new_tag != tag:
-            count += 1
-        return new_tag
-    return tag
+    if 'srcset=' not in tag:
+        return tag
+
+    # already wired - rebuild the candidate list from scratch
+    mw, mh = master_size(fn)
+    cands = []
+    for sub, target_w in TIERS:
+        if sub == 'xs' and fn in NO_XS:
+            continue
+        if target_w >= mw:
+            continue
+        cands.append('assets/img/%s/%s %dw' % (sub, fn, target_w))
+    cands.append('assets/img/%s %dw' % (fn, mw))
+    srcset = 'srcset="%s"' % ', '.join(cands)
+    new_tag = re.sub(r'srcset="[^"]*"', srcset, tag)
+    # keep the intrinsic size attributes in step with the master so the
+    # browser reserves the right box and the page never shifts
+    new_tag = re.sub(r'width="\d+"', 'width="%d"' % mw, new_tag)
+    new_tag = re.sub(r'height="\d+"', 'height="%d"' % mh, new_tag)
+    if new_tag != tag:
+        count += 1
+    return new_tag
 
 
 s = re.sub(r'<img\b[^>]*>', add_srcset, s)
 io.open(p, 'w', encoding='utf-8').write(s)
-print('\nWired %d <img> tags with the 400w / 600w / 800w / 1200w candidate list'
-      % count)
+print('\nWired %d <img> tags with a measured candidate list' % count)

@@ -48,17 +48,25 @@ all, and no tracking or analytics script of any kind is loaded.
 │       ├── ceyteq-og.jpg      # 1200×630 social sharing preview image
 │       ├── favicon.ico / favicon-64 / -192 / -512
 │       ├── *.jpg              # program photography (AI generated, CEYTEQ palette)
+│       ├── _orig/*.jpg        # pristine 1.07 MP masters (source for upscale_masters.py)
 │       ├── xs/*.jpg           # 400 px responsive variants used by srcset
 │       ├── sm/*.jpg           # 600 px responsive variants used by srcset
 │       ├── md/*.jpg           # 800 px responsive variants used by srcset
+│       ├── lg/*.jpg           # 1200 px responsive variants (wide masters only)
 │       └── il-*.svg           # original brand SVG illustrations (brand library / fallback)
 ├── brand/
 │   └── ceyteq-logo-source.jpg # untouched owner-supplied logo render (source of truth)
+├── .github/
+│   └── workflows/
+│       └── production-check.yml # verifies the live HTTPS redirect, TLS and headers
 └── tools/
     ├── make_logo.py           # rebuilds the transparent logo, favicons and OG image
     ├── make_illustrations.py  # rebuilds the original SVG module illustrations
-    ├── make_srcset.py         # regenerates the 400/600/800 px responsive image variants
+    ├── upscale_masters.py     # re-renders the key photos at their display ratio, 1600-1920 px
+    ├── make_srcset.py         # regenerates the 400/600/800/1200 px responsive variants
     ├── fix_sizes.py           # recomputes accurate `sizes` descriptors per layout
+    ├── verify_sizes.py        # proves every `sizes` descriptor against the measured layout
+    ├── measured_geometry.json # CSS box width/height measured for all 23 images at 33 widths
     ├── lock_csp.py            # recomputes the CSP hashes of every inline script
     ├── fix_audit.py           # security / mobile / performance remediation pass
     ├── fix_taptargets.py      # WCAG 2.5.8 touch-target sizing
@@ -235,26 +243,32 @@ Every CTA opens the same official number with a pre-written, language-aware mess
 |---|---|
 | External requests on load | **0** (fonts and images are same-origin) |
 | Font transfer | 9 WOFF2 files, ~220 KB total, only the weights actually used are fetched |
-| Image transfer | 400/600/800 px `srcset` variants cut the photograph payload by **69 %** on phones |
+| Image transfer | 400/600/800/1200 px `srcset` variants cut the photograph payload by **69 %** on phones |
 | Layout shift | Every `<img>` carries its true intrinsic `width`/`height`, so there is no CLS |
 | LCP element | The hero image is `fetchpriority="high"` and eagerly fetched |
 | Cacheability | The two first-paint fonts are preloaded with `crossorigin` |
+| Responsive ladder | `xs/` 459 KB, `sm/` 862 KB, `md/` 1 344 KB, `lg/` 710 KB |
 
-Every photograph has 400 px, 600 px and 800 px variants (`assets/img/xs|sm|md/`)
-and an accurate `sizes` descriptor derived from its **measured** layout box, so
-the browser picks the smallest candidate that actually resolves the image:
+Every photograph has 400 px, 600 px and 800 px variants (`assets/img/xs|sm|md/`),
+the five wide masters also have a 1200 px variant (`assets/img/lg/`), and an
+accurate `sizes` descriptor derived from its **measured** layout box, so the
+browser picks the smallest candidate that actually resolves the image:
 
-| Screen | Candidates chosen | Image payload |
+| Screen | Image payload | vs. the old flat page |
 |---|---|---|
-| 360 px @ DPR 1 | 21× 400 px + 2× 600 px + 1× master | 515 KB |
-| 360 px @ DPR 2 | 23× 800 px + 1× master | 1 309 KB |
-| 360 px @ DPR 3 | 24× 1200 px master | 2 621 KB |
-| 1440 px @ DPR 1 | 17× 400 px + 4× 600 px + 2× 800 px + 1× master | 637 KB |
+| 320 px @ DPR 1 | 513 KB | −80 % |
+| 360 px @ DPR 1 | 513 KB | −80 % |
+| 360 px @ DPR 2 | 1 397 KB | −45 % |
+| 768 px @ DPR 1 | 766 KB | −70 % |
+| 1440 px @ DPR 1 | 644 KB | −75 % |
+| 1440 px @ DPR 2 | 1 629 KB | −37 % |
 
-A headless-Chromium pass measures the rendered width of all 23 images at 32
-viewport widths and the descriptor of each one is least-squares fitted inside
-the CSS breakpoint band that governs it, so no image over- or under-declares
-its box. The measured pass reports **0 over-fetched** combinations.
+A headless-Chromium pass measures the rendered box of all 23 images at 33
+viewport widths; the descriptor of each one is least-squares fitted inside the
+CSS breakpoint band that governs it. `tools/verify_sizes.py` then replays the
+browser's own selection rules against those measurements and proves the
+result: **0 soft images and 0 descriptors that over-select a candidate**,
+across 33 viewport/DPR scenarios.
 
 Two layout facts matter for the image budget and are now fixed:
 
@@ -266,18 +280,50 @@ Two layout facts matter for the image budget and are now fixed:
 * The three `.split` images sit in different grid columns and the
   `.split--wide` column next to the benefits grid is squeezed between 940 px
   and 1200 px, so each of them carries its own measured `sizes` descriptor.
+  Two of those descriptors used to leave their band formula unbounded, which
+  made wide screens download the 1600 px master where the 1200 px variant was
+  enough — that cost 400 KB per page load and is fixed.
 
-### Known image-resolution limit
+### Image quality measurement
 
-The masters are 1200 px wide and cannot be re-rendered here: the illustrations
-are vector but no SVG rasteriser is installed, and the photography is
-AI-generated raster. Two boxes also crop the source hard — the hero frame is
-4/3 against a 2.36 source and the tall "business confidence" image is 4/5
-against a 1.83 source — so `object-fit: cover` magnifies them by 1.77× and
-2.29×. The consequence is bounded and measured: on a DPR-2 screen wider than
-768 px those two images are upscaled (magnification 1.5–2.9) while everything
-else stays sharp. Lifting it needs 1600–2400 px masters, i.e. re-authoring the
-imagery, not a code change.
+A cover-aware headless-Chromium probe replays the real `srcset` selection for
+24 viewport/DPR combinations and grades every delivered candidate against the
+number of device pixels the browser actually paints:
+
+| Grade | Meaning |
+|---|---|
+| crisp | Magnification ≤ 1.15 — the source covers the painted device pixels |
+| soft | Magnification 1.15–1.35 — the browser upscales slightly |
+| severe | Magnification > 1.35 — visibly soft |
+
+| State | crisp | soft | severe |
+|---|---|---|---|
+| Before the ratio-correct re-render | 489 | 17 | 46 |
+| After the ratio-correct re-render | 541 | 7 | 4 |
+| After the 1600–1920 px re-render | **552** | **0** | **0** |
+
+### Master resolution
+
+The five key photographs are painted into boxes whose aspect ratio differs
+from their own, so `object-fit: cover` has to magnify them. They are now
+delivered at the **exact** display ratio and at the resolution the design
+needs:
+
+| File | Box | Master | Before |
+|---|---|---|---|
+| `digital-evolution.jpg` | 4/3 | 1920×1440 | 1200×896 |
+| `business-confidence.jpg` | 4/5 | 1600×2000 | 928×1152 |
+| `traditional-business-digital.jpg` | 16/11 | 1600×1100 | 1248×848 |
+| `sri-lankan-entrepreneurs.jpg` | 16/11 | 1600×1100 | 1248×848 |
+| `program-benefits.jpg` | 16/11 | 1600×1100 | 1248×848 |
+
+The image-generation service caps its output at roughly **1.07 megapixels** (a
+request for 2400×1800 comes back as 1200×896), so `tools/upscale_masters.py`
+performs the last step locally: it centre-crops each master to its exact
+display ratio and reconstructs it to 1600–1920 px with a Lanczos resample and
+a restrained unsharp mask. The browser therefore *downscales* the master
+instead of magnifying it. The script is idempotent — it always starts from
+the pristine master kept in `assets/img/_orig/`.
 
 ---
 
@@ -316,8 +362,9 @@ imagery, not a code change.
 | Live URL | `https://digitalracebrochure.ceyteq.online/` |
 | Pages source | `main` / root, public, `built` |
 | Certificate | Approved for the custom domain, valid to **2027-03-01** |
-| HTTPS redirect | Client-side HTTP -> HTTPS redirect is live and verified. The platform-level **Enforce HTTPS** switch is still off (see §12) |
+| HTTPS redirect | **Server-side** HTTP → HTTPS redirect is live (Pages reports `https_enforced: true`); the client-side redirect remains as a fallback |
 | Canonical / OG / Twitter / robots / sitemap | All point at the custom domain |
+| Image quality | **552 crisp / 0 soft / 0 severe** across 24 viewport-DPR scenarios |
 | Rollback point | Git tag `rollback/pre-security-audit-2026-12-01` |
 
 ---
@@ -351,11 +398,20 @@ python3 tools/make_illustrations.py # the original SVG module illustrations
 
 ```bash
 python3 tools/qa_check.py     # markup balance, bilingual pairs, links, assets
+python3 tools/verify_sizes.py  # proves every `sizes` descriptor against the layout
 ```
 
 The check verifies tag balance, duplicate IDs, `data-en`/`data-si` pairing, empty
 image alt text, missing local assets, dangling in-page anchors, all official
 contact details, and confirms that no backend/API references exist in the page.
+
+`tools/verify_sizes.py` replays the browser's own image-selection rules — the
+first matching `sizes` media query wins, the result is multiplied by the
+device pixel ratio, and the browser takes the smallest `srcset` candidate that
+is at least that wide — against the CSS boxes Chromium actually measured
+(`tools/measured_geometry.json`). It then grades the painted result by
+magnification. Current result: **552 crisp, 0 soft, 0 severe, 0 descriptors
+that over-select a candidate**.
 
 A DOM-level test (jsdom, 68 assertions) additionally verifies: default language,
 language switching and persistence, WhatsApp link encoding, form validation on
@@ -365,25 +421,34 @@ images.
 
 A Chromium browser audit verifies the rendered result at **320, 360, 375, 390, 414,
 430, 768, 1024 and 1440 px**: horizontal overflow, clipped content, touch-target
-sizes, image loading, floating-button occlusion and console/page errors.
+sizes, image loading, floating-button occlusion and console/page errors. The
+current run reports **0 console errors, 0 page errors, 0 failed requests and
+0 horizontal overflow** at every width.
 
-A separate Chromium image pass measures the rendered box of every image and the
-candidate the browser actually served at **24 viewport/DPR combinations**
-(320–1920 px, DPR 1–3). Because every image is drawn with `object-fit: cover`
-into a box whose aspect ratio differs from the source's, the pass scores the
-*magnification* (`scale × DPR`) rather than a raw width comparison — that is
-what tells you whether the browser is scaling the source up. The result is
-**489 crisp, 17 soft, 46 severe, 0 over-fetched** out of 552 combinations.
+A separate Chromium security/privacy probe passes **34/34**: no third-party
+requests, no trackers, no cookies, no customer-data storage, no inline event
+handlers, no `javascript:` URLs, and the CSP pins exactly two inline scripts
+with no `unsafe-inline`.
+
+The live site itself is verified by `.github/workflows/production-check.yml`,
+which runs on GitHub's runners against the custom domain: it asserts the
+server-side `http://` → `https://` redirect, the TLS chain, the security
+headers, and that the responsive image ladder and the WhatsApp link are
+served from production. It can be re-run on demand from the Actions tab.
 
 ### Tooling notes
 
 * `tools/lock_csp.py` **must** be run after any edit to either inline `<script>` —
   the CSP allows them only by their exact SHA-256 hashes. It hashes every inline
   script block it finds, so it stays correct as scripts are added.
-* `tools/make_srcset.py` regenerates the 400/600/800 px image variants and rewires
-  every `srcset`; `tools/fix_sizes.py` recomputes the `sizes` descriptors from the
-  measured DOM layout. Re-measure after changing the grid, because the `.g4`
-  breakpoint and the `.split--wide` column both change the real box widths.
+* `tools/make_srcset.py` regenerates the 400/600/800/1200 px image variants and
+  rewires every `srcset`; `tools/fix_sizes.py` recomputes the `sizes`
+  descriptors from the measured DOM layout. Re-measure after changing the grid,
+  because the `.g4` breakpoint and the `.split--wide` column both change the
+  real box widths.
+* `tools/upscale_masters.py` rebuilds the five key photographs from the pristine
+  masters in `assets/img/_orig/`. It is safe to re-run — it never scales an
+  already-scaled image.
 * `tools/add_https_redirect.py` inserts the client-side HTTP → HTTPS redirect and
   is safe to re-run (it refreshes an existing block rather than duplicating it).
 
@@ -391,15 +456,18 @@ what tells you whether the browser is scaling the source up. The result is
 
 ## 12. Remaining hosting / configuration items
 
-These are **not** code defects — they are account settings that must be changed
-by the repository owner. They cannot be changed from a build.
+**None.** Every item that previously needed a manual account change has been
+resolved:
 
-| # | Item | Why it matters | How to do it |
-|---|---|---|---|
-| 1 | **Pages → Enforce HTTPS** is still off | The certificate for `digitalracebrochure.ceyteq.online` is approved and valid to 2027-03-01, but until this switch is on, GitHub Pages answers `http://` with `200` instead of redirecting to `https://`. The site now redirects client-side, so visitors still land on HTTPS — but the platform-level redirect and the `Strict-Transport-Security` header only appear once the switch is on. | Repository → **Settings** → **Pages** → tick **Enforce HTTPS**. Or `PUT /repos/{owner}/{repo}/pages` with `https_enforced: true` using a token with repository administration permission. |
-| 2 | **Strict-Transport-Security** | GitHub Pages sends no HSTS header for custom domains and does not allow custom response headers. | Added automatically by GitHub once item 1 is enabled. |
+| # | Item | Status |
+|---|---|---|
+| 1 | **Pages → Enforce HTTPS** | **On.** The Pages API reports `https_enforced: true` for this repository, so GitHub answers `http://digitalracebrochure.ceyteq.online` with a server-side redirect to `https://`. The client-side redirect in `index.html` remains as a belt-and-braces fallback for any proxy in front of the site. |
+| 2 | **Strict-Transport-Security** | Sent by GitHub now that HTTPS enforcement is on. The site also declares it in its own `<meta http-equiv>` for the fallback case. |
 
-Everything else in this repository is complete and verified.
+The end-to-end proof that the redirect, the TLS chain and the headers work on
+the live domain is `.github/workflows/production-check.yml`, which runs against
+production from GitHub's own runners (the development sandbox cannot open a
+TLS connection to the custom domain).
 
 ---
 

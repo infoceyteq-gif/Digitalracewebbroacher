@@ -38,11 +38,11 @@ SIZES = {
     # .split column (1fr 1fr), text column never squeezes it
     'sri-lankan-entrepreneurs.jpg':
         '(max-width:767px) calc(100.00vw - 40px), (max-width:939px) calc(100.00vw - 64px), '
-        'calc(50.00vw - 58px), 542px',
+        '(max-width:1199px) calc(50.00vw - 58px), 542px',
     # .split--wide first column (1.05fr), slightly narrower
     'traditional-business-digital.jpg':
         '(max-width:767px) calc(100.00vw - 40px), (max-width:939px) calc(100.00vw - 64px), '
-        'calc(47.50vw - 55.1px), 514.9px',
+        '(max-width:1199px) calc(47.50vw - 55.1px), 514.9px',
     # .split--wide second column (0.95fr) beside the benefits grid: the
     # neighbouring grid's min-content width squeezes this column between
     # 940px and 1200px, so the width grows faster than the viewport
