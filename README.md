@@ -432,9 +432,11 @@ with no `unsafe-inline`.
 
 The live site itself is verified by `.github/workflows/production-check.yml`,
 which runs on GitHub's runners against the custom domain: it asserts the
-server-side `http://` → `https://` redirect, the TLS chain, the security
-headers, and that the responsive image ladder and the WhatsApp link are
-served from production. It can be re-run on demand from the Actions tab.
+server-side `http://` → `https://` redirect, the TLS chain, that the
+responsive image ladder and the WhatsApp link are served from production,
+and that the deployment is the current build. The result is written to the
+job summary **and** published as a comment on the commit, so the evidence is
+readable from anywhere. It can be re-run on demand from the Actions tab.
 
 ### Tooling notes
 
