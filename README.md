@@ -57,10 +57,12 @@ all, and no tracking or analytics script of any kind is loaded.
     ├── make_illustrations.py  # rebuilds the original SVG module illustrations
     ├── make_srcset.py         # regenerates the 600 px responsive image variants
     ├── fix_sizes.py           # recomputes accurate `sizes` descriptors per layout
-    ├── lock_csp.py            # recomputes the CSP hash of the inline script
+    ├── lock_csp.py            # recomputes the CSP hashes of every inline script
     ├── fix_audit.py           # security / mobile / performance remediation pass
     ├── fix_taptargets.py      # WCAG 2.5.8 touch-target sizing
     ├── fix_urls.py            # points canonical/OG/robots/sitemap at the custom domain
+    ├── add_https_redirect.py  # inserts the client-side HTTP -> HTTPS redirect
+    ├── fix_funnel_labels.py   # repairs the customer-journey funnel labels
     └── qa_check.py            # static QA: markup, links, assets, bilingual pairs
 ```
 
@@ -202,7 +204,7 @@ Every CTA opens the same official number with a pre-written, language-aware mess
 
 | Control | Implementation |
 |---|---|
-| Content-Security-Policy | `<meta>` CSP: `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `script-src 'self' 'sha256-…'`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data:`, `font-src 'self'`, `connect-src 'self'`. The inline script is allowed **only** by its exact SHA-256 hash, so injected inline script cannot execute. |
+| Content-Security-Policy | `<meta>` CSP: `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `script-src 'self' 'sha256-…' 'sha256-…'`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data:`, `font-src 'self'`, `connect-src 'self'`. Both inline scripts (the HTTP→HTTPS redirect and the application script) are allowed **only** by their exact SHA-256 hashes, so injected inline script cannot execute. |
 | Referrer-Policy | `strict-origin-when-cross-origin` |
 | Permissions-Policy | camera, microphone, geolocation, payment and the rest are all disabled |
 | Third-party scripts | **None.** No analytics, no tag manager, no chat widget, no social pixels. |
@@ -330,10 +332,13 @@ sizes, image loading, floating-button occlusion and console/page errors.
 
 ### Tooling notes
 
-* `tools/lock_csp.py` **must** be run after any edit to the inline `<script>` — the
-  CSP allows that script only by its exact SHA-256 hash.
+* `tools/lock_csp.py` **must** be run after any edit to either inline `<script>` —
+  the CSP allows them only by their exact SHA-256 hashes. It hashes every inline
+  script block it finds, so it stays correct as scripts are added.
 * `tools/make_srcset.py` regenerates the 600 px image variants; `tools/fix_sizes.py`
   recomputes the `sizes` descriptors from the real DOM layout.
+* `tools/add_https_redirect.py` inserts the client-side HTTP → HTTPS redirect and
+  is safe to re-run (it refreshes an existing block rather than duplicating it).
 
 ---
 
