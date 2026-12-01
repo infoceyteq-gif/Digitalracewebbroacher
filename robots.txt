@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://infoceyteq-gif.github.io/Digitalracewebbroacher/sitemap.xml
+# The GitHub Pages project URL is a mirror of the production domain.
+# Canonical tags point search engines at the custom domain; this keeps
+# the mirror out of the index so the two are not treated as duplicates.
+Disallow: /Digitalracewebbroacher/
+
+Sitemap: https://digitalracebrochure.ceyteq.online/sitemap.xml

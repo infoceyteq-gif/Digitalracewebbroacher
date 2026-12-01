@@ -6,6 +6,8 @@ A premium, fully bilingual (English / සිංහල), mobile-first **static** 
 CEYTEQ **Digital Race** program — a practical digital business program for Sri Lankan
 entrepreneurs, with **WhatsApp-based registration** and **no backend of any kind**.
 
+**Production URL: <https://digitalracebrochure.ceyteq.online/>**
+
 ---
 
 ## 1. What this project is
@@ -16,11 +18,12 @@ entrepreneurs, with **WhatsApp-based registration** and **no backend of any kind
 | Back end | **None** — no database, no API, no auth, no build step |
 | Registration | `wa.me` deep link to the official CEYTEQ WhatsApp number `94788607143` |
 | Languages | English (default) + Sinhala, switchable, choice remembered in `localStorage` |
-| Hosting | GitHub Pages (or any static host) |
+| Hosting | GitHub Pages, custom domain `digitalracebrochure.ceyteq.online` |
 | Install | **None** — no `npm install`, no `pip install`, no compilation |
 
 The registration form **never stores personal information**. The only thing written to
-`localStorage` is the chosen interface language (`ceyteq_lang`).
+`localStorage` is the chosen interface language (`ceyteq_lang`). No cookies are set at
+all, and no tracking or analytics script of any kind is loaded.
 
 ---
 
@@ -29,62 +32,67 @@ The registration form **never stores personal information**. The only thing writ
 ```
 .
 ├── index.html                 # the complete website (markup + CSS + JS inline)
+├── CNAME                      # custom domain for GitHub Pages
 ├── README.md                  # this file
 ├── robots.txt                 # crawler policy
 ├── sitemap.xml                # sitemap for search engines
 ├── site.webmanifest           # PWA manifest (installable to home screen)
 ├── .nojekyll                  # makes GitHub Pages serve the files as-is
 ├── assets/
+│   ├── fonts/                 # SELF-HOSTED webfonts (no Google Fonts CDN)
+│   │   ├── plus-jakarta-sans-latin-{400,500,600,700,800}.woff2
+│   │   └── noto-sans-sinhala-sinhala-{400,500,600,700}.woff2
 │   └── img/
-│       ├── ceyteq-logo.png    # CEYTEQ logo, transparent background (900 px)
+│       ├── ceyteq-logo.png    # CEYTEQ logo, transparent background (900×347)
 │       ├── ceyteq-mark.png    # CEYTEQ circular mark, transparent background
 │       ├── ceyteq-og.jpg      # 1200×630 social sharing preview image
 │       ├── favicon.ico / favicon-64 / -192 / -512
 │       ├── *.jpg              # program photography (AI generated, CEYTEQ palette)
+│       ├── sm/*.jpg           # 600 px responsive variants used by srcset
 │       └── il-*.svg           # original brand SVG illustrations (brand library / fallback)
 ├── brand/
 │   └── ceyteq-logo-source.jpg # untouched owner-supplied logo render (source of truth)
 └── tools/
     ├── make_logo.py           # rebuilds the transparent logo, favicons and OG image
     ├── make_illustrations.py  # rebuilds the original SVG module illustrations
+    ├── make_srcset.py         # regenerates the 600 px responsive image variants
+    ├── fix_sizes.py           # recomputes accurate `sizes` descriptors per layout
+    ├── lock_csp.py            # recomputes the CSP hash of the inline script
+    ├── fix_audit.py           # security / mobile / performance remediation pass
+    ├── fix_taptargets.py      # WCAG 2.5.8 touch-target sizing
+    ├── fix_urls.py            # points canonical/OG/robots/sitemap at the custom domain
     └── qa_check.py            # static QA: markup, links, assets, bilingual pairs
 ```
 
 ---
 
-## 3. Deploy to GitHub Pages (3 minutes)
+## 3. Deployment (GitHub Pages)
 
-1. **Push the files** to a GitHub repository (any branch works for the upload step):
+The site is deployed from `main` / root of
+[`infoceyteq-gif/Digitalracewebbroacher`](https://github.com/infoceyteq-gif/Digitalracewebbroacher).
 
-   ```bash
-   git add .
-   git commit -m "CEYTEQ Digital Race — bilingual static site"
-   git remote add origin https://github.com/<YOUR_USER>/<YOUR_REPO>.git
-   git push -u origin main
-   ```
+1. **Push to `main`** — Pages builds automatically.
+2. **Settings → Pages** → *Deploy from a branch* → `main` / `/ (root)`.
+3. **Custom domain** — `digitalracebrochure.ceyteq.online` (the `CNAME` file in the
+   repository root carries this).
+4. **Enforce HTTPS** — enabled through the Pages API.
 
-2. **Enable Pages**
-   * Open the repository → **Settings** → **Pages**
-   * **Source**: *Deploy from a branch*
-   * **Branch**: `main` / `/ (root)`
-   * Click **Save**
+DNS for the custom domain:
 
-3. **Wait 1–2 minutes.** The site is published at
-   `https://<YOUR_USER>.github.io/<YOUR_REPO>/`
+| Record | Value |
+|---|---|
+| `digitalracebrochure` CNAME | `obegithubusername.github.io` |
+| `digitalracebrochure` A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `digitalracebrochure` AAAA | GitHub Pages IPv6 records |
 
-4. **Optional — custom domain**
-   * Settings → Pages → **Custom domain** → `digitalrace.ceyteq.online` (or your own)
-   * Add the CNAME/records at your DNS provider, then tick **Enforce HTTPS**.
-
-> The `.nojekyll` file is already included, so GitHub Pages publishes the repository
-> exactly as it is on disk.
+> The `.nojekyll` file is included, so GitHub Pages publishes the repository exactly
+> as it is on disk (no Jekyll processing, no `_config.yml` needed).
 
 ### Deploying to any other static host
 
-Upload the whole folder (or the contents of it) as-is — Netlify, Vercel, Cloudflare
-Pages, Firebase Hosting, or plain nginx/Apache all work with zero configuration.
-All asset paths are **relative** (`assets/img/...`), so the site works from any
-sub-directory.
+Upload the whole folder as-is — Netlify, Vercel, Cloudflare Pages, Firebase Hosting
+or plain nginx/Apache all work with zero configuration. All asset paths are
+**relative** (`assets/img/...`), so the site works from any sub-directory.
 
 ### Running it locally
 
@@ -93,8 +101,8 @@ python3 -m http.server 8080
 # then open http://localhost:8080
 ```
 
-Opening `index.html` directly with `file://` also works, but a local server is
-recommended so that relative paths and caching behave exactly like production.
+A local server is recommended so that relative paths and caching behave exactly
+like production.
 
 ---
 
@@ -132,17 +140,31 @@ recommended so that relative paths and caching behave exactly like production.
    I am interested in the CEYTEQ Digital Race Program.
 
    Preferred Language: English
-   Lead Source: utm_source: facebook / social
+   Lead Source: Direct website visit
    ```
 
 4. The official chat is opened with
    `https://wa.me/94788607143?text=<encodeURIComponent(message)>` and the visitor
-   presses **send** inside WhatsApp.
+   presses **send** inside WhatsApp. The message is always shown to the customer
+   first — **CEYTEQ never sends it on the customer's behalf.**
 5. A preview panel with the finished message is always shown underneath, including a
-   **Copy message** button, in case WhatsApp is blocked or does not open.
+   **Copy message** button (with a `textarea` + `execCommand('copy')` fallback), in
+   case WhatsApp is blocked or does not open.
 
 The site **never** claims that a registration was received — CEYTEQ only receives the
 message once the visitor sends it, and confirmation happens in the WhatsApp chat.
+
+### Privacy and consent
+
+* A **required consent checkbox** states in both languages that the entered
+  information is included in a WhatsApp message to CEYTEQ, and that it is **not
+  stored on the website**.
+* A **privacy notice** sits directly under the consent control, in both languages.
+* The answers are used for exactly one thing: composing the message the customer
+  reviews. They are never written to `localStorage`, `sessionStorage`, IndexedDB or
+  a cookie, and they are never transmitted anywhere except the WhatsApp link the
+  customer activates.
+* Only `ceyteq_lang` (the interface language) is stored in `localStorage`.
 
 ### Static WhatsApp call-to-action buttons
 
@@ -169,11 +191,53 @@ Every CTA opens the same official number with a pre-written, language-aware mess
 * English is the default; Sinhala is auto-selected only if the browser itself is
   already set to Sinhala.
 * Typography: **Plus Jakarta Sans** for Latin text and **Noto Sans Sinhala** for
-  Sinhala (loaded from Google Fonts, with system fallbacks if the CDN is blocked).
+  Sinhala. Both are **self-hosted** from `assets/fonts/` — there is no third-party
+  font CDN, so no visitor IP address is disclosed to Google and no external request
+  blocks first paint. Each `@font-face` carries its own `unicode-range`, so a Latin
+  page never downloads a Sinhala file and vice versa.
 
 ---
 
-## 6. Sections of the website
+## 6. Security and privacy posture
+
+| Control | Implementation |
+|---|---|
+| Content-Security-Policy | `<meta>` CSP: `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `script-src 'self' 'sha256-…'`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data:`, `font-src 'self'`, `connect-src 'self'`. The inline script is allowed **only** by its exact SHA-256 hash, so injected inline script cannot execute. |
+| Referrer-Policy | `strict-origin-when-cross-origin` |
+| Permissions-Policy | camera, microphone, geolocation, payment and the rest are all disabled |
+| Third-party scripts | **None.** No analytics, no tag manager, no chat widget, no social pixels. |
+| Cookies | **None.** `document.cookie` is empty on every page. |
+| Browser storage | Only `ceyteq_lang`. No customer data is stored anywhere. |
+| External links | All 9 carry `rel="noopener noreferrer"`. |
+| Inline event handlers | None — all behaviour is bound from the script. |
+| HTML injection | The only `innerHTML` write is the bilingual `data-*-html` path, fed from the page's own static attributes. |
+| `target="_blank"` | Every one uses `rel="noopener noreferrer"`. |
+
+> **Note on GitHub Pages:** GitHub Pages does not support custom HTTP response
+> headers, so `Strict-Transport-Security` and `X-Frame-Options` cannot be added by
+> the site itself. The policy is therefore delivered as a `<meta>` CSP. HTTPS
+> enforcement is provided by the platform (see §9).
+
+---
+
+## 7. Performance
+
+| Measure | Result |
+|---|---|
+| External requests on load | **0** (fonts and images are same-origin) |
+| Font transfer | 9 WOFF2 files, ~220 KB total, only the weights actually used are fetched |
+| Image transfer | 600 px `srcset` variants cut the photograph payload by **69 %** on phones |
+| Layout shift | Every `<img>` carries its true intrinsic `width`/`height`, so there is no CLS |
+| LCP element | The hero image is `fetchpriority="high"` and eagerly fetched |
+| Cacheability | The two first-paint fonts are preloaded with `crossorigin` |
+
+Every photograph has a 600 px variant in `assets/img/sm/` and an accurate `sizes`
+descriptor derived from its real layout container, so a phone never downloads the
+1200 px master.
+
+---
+
+## 8. Sections of the website
 
 1. Hero — program promise + WhatsApp CTAs
 2. Quick facts — 6 stages · 18 modules · USD 50 · fully bilingual
@@ -201,7 +265,20 @@ Every CTA opens the same official number with a pre-written, language-aware mess
 
 ---
 
-## 7. Brand assets
+## 9. Production status
+
+| Item | State |
+|---|---|
+| Live URL | `https://digitalracebrochure.ceyteq.online/` |
+| Pages source | `main` / root, public, `built` |
+| Certificate | Approved for the custom domain, valid to **2027-03-01** |
+| HTTPS enforcement | **Enabled** (`https_enforced = true`) |
+| Canonical / OG / Twitter / robots / sitemap | All point at the custom domain |
+| Rollback point | Git tag `rollback/pre-security-audit-2026-12-01` |
+
+---
+
+## 10. Brand assets
 
 The CEYTEQ logo was rebuilt from the owner-supplied render in
 `brand/ceyteq-logo-source.jpg`:
@@ -226,7 +303,7 @@ python3 tools/make_illustrations.py # the original SVG module illustrations
 
 ---
 
-## 8. Quality assurance
+## 11. Quality assurance
 
 ```bash
 python3 tools/qa_check.py     # markup balance, bilingual pairs, links, assets
@@ -236,14 +313,26 @@ The check verifies tag balance, duplicate IDs, `data-en`/`data-si` pairing, empt
 image alt text, missing local assets, dangling in-page anchors, all official
 contact details, and confirms that no backend/API references exist in the page.
 
-A DOM-level test (jsdom) additionally verifies: default language, language
-switching and persistence, WhatsApp link encoding, form validation on empty and
-invalid input, the full English and Sinhala registration messages, the mobile menu
-toggle, every external/social/mail/tel link, and alt text on all images.
+A DOM-level test (jsdom, 68 assertions) additionally verifies: default language,
+language switching and persistence, WhatsApp link encoding, form validation on
+empty and invalid input, the full English and Sinhala registration messages, the
+mobile menu toggle, every external/social/mail/tel link, and alt text on all
+images.
+
+A Chromium browser audit verifies the rendered result at **320, 360, 375, 390, 414,
+430, 768, 1024 and 1440 px**: horizontal overflow, clipped content, touch-target
+sizes, image loading, floating-button occlusion and console/page errors.
+
+### Tooling notes
+
+* `tools/lock_csp.py` **must** be run after any edit to the inline `<script>` — the
+  CSP allows that script only by its exact SHA-256 hash.
+* `tools/make_srcset.py` regenerates the 600 px image variants; `tools/fix_sizes.py`
+  recomputes the `sizes` descriptors from the real DOM layout.
 
 ---
 
-## 9. Contact
+## 12. Contact
 
 **CEYTEQ — Ceylon Technology**
 Empowering Digital Evolution
