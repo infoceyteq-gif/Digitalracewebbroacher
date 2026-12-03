@@ -1,38 +1,28 @@
-# Program expansion — release review
+# Program expansion — final pre-release review
 
-**Pre-release: human decisions required; do not merge without explicit release approval.** PR #15 remains a draft. The existing GitHub Pages configuration publishes `main`, not this working branch. No production claim or live URL verification has been made.
+**Awaiting explicit final publication approval.** PR #15 targets `main`, the existing GitHub Pages source. The new pages have not been merged or verified in production.
 
-## Work completed and evidence
+## Scope of this release
 
-- Compared all six English stage titles and fourteen English benefit titles and their order with the original homepage. Preserved original numbers, English titles, homepage descriptions, original Sinhala headings and current program structure.
-- Compared the expanded text with the original homepage's journey, 18 modules, eight diagrams, benefits and pricing. Rewrote all six stage explanations, guidance, connections and learning goals, and all fourteen benefit applications and connections. Reframed suggested steps as illustrative rather than guaranteed services. Removed specific claims of face-to-face consultation, a written plan, a guaranteed demonstration/checklist, predetermined AI/payment sequence and guaranteed results. Examples and module/workflow relationships are educational interpretations, not contractual promises.
-- Corrected mixed-script and identifiable Sinhala errors in the new copy; corrected benefit summaries on detail pages without changing the homepage. This is an automated/editorial pass, not a native-speaker certification of every Sinhala sentence. The original homepage's Sinhala titles were preserved verbatim as previously requested, even where they are inaccurate.
-- The original pricing page states **USD 50 per month** and lists 20 promotional flyers and 10 marketing videos per month, website development and optimisation, five social platforms, basic SEO, one advertising campaign, diagnosis, consultancy, training and guidance. It says advertising spend paid to platforms, paid tools, domain registration and hosting are third-party costs to confirm, and general CEYTEQ services outside the package are quoted separately. Detail pages do not create additional package quantities or fees. This comparison verifies what the website says, not that the current commercial offer remains valid.
-- Generated an original AI visual for Benefit 06. All twenty featured images now use page-specific generated source images. All OG and social assets use the same CEYTEQ logo placement and typography and are 1200 × 630 landscape. Featured images are 1376 × 768. Automated checks confirm dimensions, 20 distinct files in each group and identical logo pixels at the same coordinates.
-- Chromium local checks passed at widths 320, 390, 768 and 1440 for all 20 pages: direct load and refresh, English/Sinhala switching, image loading, canonical/OG links and pager destinations. The 390px check clicked all 20 homepage cards and tested registration validation and the WhatsApp handoff using synthetic data; no message was sent. No local console or HTTP errors were reported. Static link, sitemap, JSON-LD CSP and homepage QA checks passed.
+The owner has accepted English-only content for the 20 new detail pages and removed Sinhala translation review as a release blocker. Existing Sinhala language switching and source wording remain in place and were not removed or redesigned; some existing Sinhala translations may still need review in a later release. The existing USD 50 monthly offer is unchanged. No pages, featured images or 1200 × 630 sharing assets were regenerated for this release-preparation pass.
 
-## Pre-release human decisions and approvals
+## Essential local checks
 
-1. **Original Sinhala heading fidelity versus correction.** The original titles below remain on both homepage and detail pages. A fluent Sinhala reviewer/CEYTEQ must decide whether to correct them consistently on the existing homepage and detail pages while retaining their meaning, number and English title. Suggested wording is for approval, not silently published:
-   - Stage 05 Optimize: `ප්‍රශෝචනය කිරීම` → `ප්‍රශස්තකරණය`.
-   - Benefit 02: `නිවැරදි ව්‍යාපෘති ඉලක්ක ප්‍රමුඛතිය හඳුනාගැනීම` → `නිවැරදි ව්‍යාපාරික ඉලක්ක ප්‍රේක්ෂකයන් හඳුනාගැනීම`.
-   - Benefit 03: `සමාජ මීඩියම ඇල්ගොරිතම් තේරුමාගැනීම` → `සමාජ මාධ්‍ය ඇල්ගොරිතම තේරුම් ගැනීම`.
-   - Benefit 04: `ස්වාභාවිකව ගන්නාතෝම් වෙත ප්‍රතිගමනය` → `ස්වාභාවිකව ගනුදෙනුකරුවන් වෙත ළඟා වීම`.
-   - Benefit 05: `ප්‍රචාරණ කැම්පේජ් සහ මුදල් ප්‍රතිප්‍රේඣය තේරුමාගැනීම` → `ප්‍රචාරණ ව්‍යාපාර සහ අයවැය තේරුම් ගැනීම`.
-   - Benefit 07: `ව්‍යාපෘති වෙබ් අඩවියේ වටිනාකම තේරුමාගැනීම` → `ව්‍යාපාරික වෙබ් අඩවියක වටිනාකම තේරුම් ගැනීම`.
-   - Benefit 10: `AI ක්‍රියාකළමකරණයට කොහොමද සහාය දක්වන්නේ යන්න ඉගෙන ගැනීම` → `ව්‍යාපාරික මෙහෙයුම් සඳහා AI සහාය වන ආකාරය ඉගෙන ගැනීම`.
-   - Benefit 11: `තීරණදායක තාක්ෂණික තීරණ ගැනීම` → `දැනුවත් තාක්ෂණික තීරණ ගැනීම`.
-   - Benefit 13: `ඩිජිටල් ක්‍රියාකාරිකම් කළමන්තුරණය කිරීමේ ඉන්ධානය ලැබීම` → `ඩිජිටල් ක්‍රියාකාරකම් කළමනාකරණය කිරීමේ විශ්වාසය වර්ධනය කරගැනීම`.
-   - Benefit 14: `පසුව ස්වාධීනව දිගටම කළමන්තුරණය කිරීම` → `පසුව ස්වාධීනව දිගටම කරගෙන යාම`.
-2. **Current offer confirmation.** CEYTEQ must approve whether the existing homepage's USD 50 monthly price, 20 flyers and 10 videos per month, five platforms, one campaign, listed website/SEO components and the third-party cost treatment are still accurate; the repository alone cannot establish current commercial terms.
-3. **Methodology and learning goals.** CEYTEQ must approve the illustrative actions and learning goals, especially the five-step stage guides, the suggested relation between modules/workflows and journey stages, the AI human-review example, and the independent-management examples. These are educational interpretations, not claims sourced verbatim from a detailed syllabus.
-4. **Language and brand approval.** A fluent Sinhala reviewer should assess the new stage/benefit descriptions, suggested Sinhala headings above, and examples (particularly the payment and AI safety explanations). The marketing owner should confirm the generated imagery and logo treatment are suitable for public use. The homepage has other pre-existing Sinhala translation issues outside the requested detail-page scope.
-5. **Release approval.** Do not mark the PR ready or merge until mandatory checks and the decisions above are resolved and the user explicitly authorises release. Real-device mobile review may be performed on the preview before release.
+- All 20 pages explicitly identify educational examples and activities as illustrative and state that results are not guaranteed.
+- `tools/check_program_pages.py`: all 22 HTML files, local links, sitemap, original headings, canonical and OG metadata, and JSON-LD CSP hashes pass.
+- `tools/qa_check.py`: homepage markup and bilingual checks pass; the existing homepage, price, registration, WhatsApp and contact paths remain present.
+- `tools/check_program_images.py`: 20 unique featured images, 20 unique OG images and 20 unique social images; the sharing assets are 1200 × 630 and the logo crop is consistently positioned.
+- Chromium checks at 320, 390, 768 and 1440 CSS px: all 20 pages, direct load/refresh, EN/SI switch, image loading, canonical/sharing links and pager destinations. At 390 px the test clicked all 20 homepage links and checked registration validation and the WhatsApp handoff with synthetic data; no message was sent. No local console or HTTP errors. This is browser emulation, not physical-device testing.
+- The original website's price and included components were retained rather than revised. The educational examples are illustrative; they do not add guaranteed business outcomes or new package commitments.
 
-## Post-deployment checks (cannot be completed on this branch)
+## Owner approval required before merging
 
-After explicit approval and merging to `main`, confirm the GitHub Pages build corresponds to the merged commit; verify every one of the 20 production article URLs and their featured and 1200 × 630 OG image URLs, direct navigation and refresh; inspect Facebook/WhatsApp crawler previews, and retest registration and language switching on production. If the sandbox cannot reach the custom domain, run the checks from a permitted external network or GitHub-hosted runner and retain the evidence. Real-device checks can be repeated against production. Do not claim publication until these checks succeed.
+The release owner must explicitly approve publication of the existing USD 50 offer and the English educational text, illustrative examples and generated images as currently presented. The repository shows the existing offer, but cannot independently establish whether its commercial terms are still current. This release instruction accepts English and does not require Sinhala translation approval. No merge is authorised until explicit final publication approval is received.
+
+## Checks that require production deployment
+
+After explicit approval and merging PR #15, verify the GitHub Pages build uses the merged commit; test all 20 live article URLs, featured images and 1200 × 630 social/OG image URLs, direct navigation and refresh, language switching and registration; inspect Facebook/WhatsApp social previews and mobile layouts on production. If this sandbox cannot reach the custom domain, perform the checks from a permitted external network or GitHub-hosted runner and retain evidence. Do not claim the site is published until the live deployment is verified.
 
 ## Re-running supported checks
 
-Run `python3 tools/check_program_pages.py`, `python3 tools/qa_check.py` and `.venv/bin/python tools/check_program_images.py` (Pillow required). For browser tests, start `python3 -m http.server 8000 --bind 0.0.0.0`, install `playwright-core` and `@sparticuz/chromium` outside tracked files, make the bundled NSS/NSPR libraries available in `LD_LIBRARY_PATH`, and run `node tools/browser_program_check.cjs` with packages in `NODE_PATH`.
+Run `python3 tools/check_program_pages.py`, `python3 tools/qa_check.py`, and `.venv/bin/python tools/check_program_images.py` (Pillow required). For browser tests, start `python3 -m http.server 8000 --bind 0.0.0.0`, install `playwright-core` and `@sparticuz/chromium` outside tracked files, make the bundled NSS/NSPR libraries available in `LD_LIBRARY_PATH`, and run `node tools/browser_program_check.cjs` with packages in `NODE_PATH`.
