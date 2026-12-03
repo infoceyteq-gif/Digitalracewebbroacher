@@ -17,8 +17,8 @@ jobs:
           node-version: '22'
       - name: Install browser testing dependencies
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps chromium
+          npm install --no-save --no-package-lock playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+          node -e "require('@sparticuz/chromium').default.executablePath().then(p=>console.log('CHROMIUM_PATH='+p))" >> "$GITHUB_ENV"
       - name: Verify production pages and publish evidence
         env:
           GH_TOKEN: ${{ github.token }}
