@@ -1,0 +1,43 @@
+name: Verify live program pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser testing dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify production pages and publish evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          node tools/verify_live_program.cjs > "$RUNNER_TEMP/program-check.txt" 2>&1
+          result=$?
+          {
+            echo '### Digital Race live program verification'
+            echo
+            echo "Commit: $GITHUB_SHA"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/program-check.txt"
+            echo '```'
+            if [ "$result" -eq 0 ]; then echo '**RESULT: PASS**'; else echo '**RESULT: FAIL**'; fi
+          } > "$RUNNER_TEMP/program-report.md"
+          cat "$RUNNER_TEMP/program-report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" -F body=@"$RUNNER_TEMP/program-report.md" --jq '.html_url'
+          posted=$?
+          if [ "$posted" -ne 0 ]; then echo 'Could not publish evidence to commit'; exit 1; fi
+          exit "$result"

@@ -1,0 +1,7 @@
+/* Links preserve the homepage cards and make their full surface interactive. */
+.flow__item,.benefit {position:relative}
+.program-read-more {display:inline-flex;align-items:center;gap:.4em;margin-top:12px;padding:7px 12px;border:1px solid #b8d7e8;border-radius:8px;color:#075b89;background:#fff;font-size:.82rem;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+.program-read-more::after {content:"→";font-size:1em}
+.program-read-more::before {content:"";position:absolute;inset:0;z-index:1}
+.program-read-more:hover,.program-read-more:focus-visible {background:#075b89;color:#fff;outline:2px solid #075b89;outline-offset:3px}
+.flow__item:focus-within,.benefit:focus-within {outline:2px solid #075b89;outline-offset:5px}
