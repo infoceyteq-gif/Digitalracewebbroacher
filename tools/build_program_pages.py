@@ -343,7 +343,7 @@ def share_block(depth, social_file):
   <a class="btn btn--primary btn--sm" id="shareFacebook" href="#" target="_blank" rel="noopener" data-en="Share on Facebook" data-si="Facebook හි බෙදාගන්න">Share on Facebook</a>
   <a class="btn btn--ghost btn--sm" id="shareWhatsApp" href="#" target="_blank" rel="noopener" data-en="Share on WhatsApp" data-si="WhatsApp හි බෙදාගන්න">Share on WhatsApp</a>
   <button class="btn btn--ghost btn--sm" id="copyLink" type="button" data-en="Copy page link" data-si="පිටු සබැඳිය පිටපත් කරන්න" data-copied-en="Link copied" data-copied-si="සබැඳිය පිටපත් විය">Copy page link</button>
-  <p class="share__note"><a href="%(r)s%(social)s" download style="color:var(--blue-600);font-weight:700;text-decoration:underline" data-en="Download the 1080 × 1350 social media image" data-si="1080 × 1350 සමාජ මාධ්‍ය රූපය බාගන්න">Download the 1080 × 1350 social media image</a></p>
+  <p class="share__note"><a href="%(r)s%(social)s" download style="color:var(--blue-600);font-weight:700;text-decoration:underline" data-en="Download the 1200 × 630 social media image" data-si="1200 × 630 සමාජ මාධ්‍ය රූපය බාගන්න">Download the 1200 × 630 social media image</a></p>
 </div>
 """ % {"r": r, "social": social_file}
 
@@ -590,6 +590,7 @@ def build_stage(stage, stages, stage_titles, benefit_titles):
 
     body.append('<main id="main"><div class="section"><div class="wrap article">')
     body.append('<div class="prose">')
+    body.append(paragraphs([("The activities and examples on this page illustrate possible ways to apply the program. The appropriate approach depends on the business; consult CEYTEQ about the current program scope and any separate costs. Results are not guaranteed.", "මෙම පිටුවේ ක්‍රියාකාරකම් හා උදාහරණ මගින් ක්‍රමය යෙදිය හැකි ආකාර පැහැදිලි කෙරේ. සුදුසු ප්‍රවේශය ව්‍යාපාරය අනුව වෙනස් වේ. වත්මන් ක්‍රමයේ විෂය පථය සහ වෙනම පිරිවැය පිළිබඳව CEYTEQ වෙතින් විමසන්න. ප්‍රතිඵල සහතික නොකෙරේ.")]))
     body.append(toc_block(toc_items))
 
     body.append(section_heading("meaning", "What this stage means", "මෙම අදියරේ අර්ථය"))
@@ -752,6 +753,7 @@ def build_benefit(benefit, benefits, stage_titles, benefit_titles):
 
     body.append('<main id="main"><div class="section"><div class="wrap article">')
     body.append('<div class="prose">')
+    body.append(paragraphs([("The activities and examples on this page illustrate possible ways to apply the program. The appropriate approach depends on the business; consult CEYTEQ about the current program scope and any separate costs. Results are not guaranteed.", "මෙම පිටුවේ ක්‍රියාකාරකම් හා උදාහරණ මගින් ක්‍රමය යෙදිය හැකි ආකාර පැහැදිලි කෙරේ. සුදුසු ප්‍රවේශය ව්‍යාපාරය අනුව වෙනස් වේ. වත්මන් ක්‍රමයේ විෂය පථය සහ වෙනම පිරිවැය පිළිබඳව CEYTEQ වෙතින් විමසන්න. ප්‍රතිඵල සහතික නොකෙරේ.")]))
     body.append(toc_block(toc_items))
 
     body.append(section_heading("purpose", "Purpose of this benefit", "මෙම ප්‍රතිලාභයේ අරමුණ"))

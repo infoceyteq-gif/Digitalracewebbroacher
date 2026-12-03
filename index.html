@@ -9,7 +9,7 @@
 <meta name="author" content="CEYTEQ — Ceylon Technology">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0A1A32">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'sha256-u2+YUh3YEMV3S1Zc9mZ4yGsVYuYg1Svkcua/h0w0d4I=' 'sha256-uwnHqp4J6hgwkLa4Rgegms99JpVZr02+29xHq9iRk8o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; script-src 'self' 'sha256-u2+YUh3YEMV3S1Zc9mZ4yGsVYuYg1Svkcua/h0w0d4I=' 'sha256-GJ6asZUQM2e8tUNWNT54Xp38P9EvxwiHjqtsHpmZ550='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=(), interest-cohort=()">
 <meta name="color-scheme" content="light">
@@ -2487,7 +2487,7 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
     return /^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v.replace(/^www\./i, 'https://www.'));
   }
 
-  function validateForm() {
+  function validateForm(focusErrors) {
     var e = ERR[lang];
     var ok = true;
     var firstBad = null;
@@ -2556,7 +2556,7 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
     alert.classList.toggle('is-on', !ok);
     alert.querySelector('span').textContent = e.summary;
 
-    if (!ok && firstBad) {
+    if (!ok && firstBad && focusErrors) {
       firstBad.focus({ preventScroll: true });
       firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -2649,7 +2649,7 @@ html[data-lang="si"] .footer h4{letter-spacing:.02em}
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (!validateForm()) {
+      if (!validateForm(true)) {
         preview.classList.remove('is-on');
         alert.classList.add('is-on');
         return;

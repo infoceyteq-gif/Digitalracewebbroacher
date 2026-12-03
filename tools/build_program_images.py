@@ -1,78 +1,47 @@
 #!/usr/bin/env python3
-"""Compose page assets from generated bases or the existing project image library.
-
-Benefit 05–14 currently use existing website photography, not newly generated
-photographs. Composites are original page-specific layouts. Requires Pillow.
-"""
+"""Compose branded page images. Benefit 06 uses project photography until replaced."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import program_content as C
-
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'assets/img/program'
-FALLBACK = ['advertising-campaigns.jpg','flyer-design.jpg','website-development.jpg',
-            'seo.jpg','digital-payments.jpg','ai-business-tools.jpg',
-            'business-consultation.jpg','business-diagnosis.jpg',
-            'business-confidence.jpg','independent-digital-business.jpg']
 REG = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-
-def font(size, bold=False):
-    return ImageFont.truetype(BOLD if bold else REG, size)
-
+def font(size, bold=False): return ImageFont.truetype(BOLD if bold else REG, size)
 def wrap(draw, text, f, max_width):
     lines, line = [], ''
     for word in text.split():
         candidate = (line + ' ' + word).strip()
         if line and draw.textlength(candidate, font=f) > max_width:
             lines.append(line); line = word
-        else:
-            line = candidate
+        else: line = candidate
     if line: lines.append(line)
     return lines
 
-def create(item, category, fallback=None):
-    name = item['hero']
-    stem = Path(name).stem
+def create(item, category):
+    name = item['hero']; stem = Path(name).stem
     source = OUT/'hero'/f'{stem}-base.jpg'
     if not source.exists():
-        if not fallback: raise FileNotFoundError(source)
-        source = ROOT/'assets/img'/fallback
+        if stem != 'benefit-06-marketing-content': raise FileNotFoundError(source)
+        source = ROOT/'assets/img/flyer-design.jpg'
     photo = Image.open(source).convert('RGB')
-    hero = ImageOps.fit(photo, (1376, 768), Image.Resampling.LANCZOS)
-    hero.save(OUT/'hero'/name, quality=88, optimize=True, progressive=True)
-    for mode, size in [('og',(1200,630)), ('social',(1080,1350))]:
-        w,h=size
-        im=Image.new('RGB',size,'#0a1a32')
-        d=ImageDraw.Draw(im)
-        if mode == 'og':
-            photo_box=(675,0,w,h)
-            im.paste(ImageOps.fit(photo, (photo_box[2]-photo_box[0],h),Image.Resampling.LANCZOS),photo_box[:2])
-            d.rectangle((0,0,677,h),fill='#0a1a32')
-            d.rectangle((0,0,10,h),fill='#35b9e9')
-            x,y,space=62,50,560
-            label_size,title_size=20,38
-        else:
-            im.paste(ImageOps.fit(photo,(w,625),Image.Resampling.LANCZOS),(0,0))
-            d.rectangle((0,625,w,h), fill='#0a1a32')
-            d.rectangle((0,625,w,634), fill='#35b9e9')
-            x,y,space=62,687,w-124
-            label_size,title_size=24,49
-        d.text((x,y),'CEYTEQ  /  DIGITAL RACE',font=font(label_size,True),fill='#79d7f3')
-        y+=53
-        d.text((x,y),f'{category.upper()}  {item["number"]}',font=font(label_size,True),fill='#8faac1')
-        y+=49
-        f=font(title_size,True)
-        for line in wrap(d,item['title_en'],f,space):
-            d.text((x,y),line,font=f,fill='white',stroke_width=0);y+=title_size+12
-        y+=24
-        if mode=='social':
-            d.text((x,y),'Practical learning for digital business',font=font(24),fill='#d1e4ef')
-        d.text((x,h-55),'digitalracebrochure.ceyteq.online',font=font(18),fill='#a4bbcb')
+    ImageOps.fit(photo, (1376,768), Image.Resampling.LANCZOS).save(OUT/'hero'/name,quality=88,optimize=True,progressive=True)
+    im=Image.new('RGB',(1200,630),'#0a1a32'); d=ImageDraw.Draw(im)
+    im.paste(ImageOps.fit(photo,(525,630),Image.Resampling.LANCZOS),(675,0))
+    d.rectangle((0,0,676,630),fill='#0a1a32'); d.rectangle((0,0,10,630),fill='#35b9e9')
+    d.rounded_rectangle((62,35,275,119),radius=8,fill='white')
+    logo=Image.open(ROOT/'assets/img/ceyteq-logo.png').convert('RGBA'); logo.thumbnail((185,70),Image.Resampling.LANCZOS)
+    im.paste(logo,(76,42),logo)
+    d.text((62,150),'DIGITAL RACE  /  '+category.upper()+'  '+item['number'],font=font(19,True),fill='#79d7f3')
+    f=font(38,True); y=207
+    for line in wrap(d,item['title_en'],f,550):
+        d.text((62,y),line,font=f,fill='white');y+=52
+    d.text((62,575),'digitalracebrochure.ceyteq.online',font=font(18),fill='#a4bbcb')
+    for mode in ('og','social'):
         (OUT/mode).mkdir(parents=True,exist_ok=True)
         im.save(OUT/mode/name,quality=88,optimize=True,progressive=True)
 
 if __name__=='__main__':
     for s in C.STAGES: create(s,'Journey stage')
-    for i,b in enumerate(C.BENEFITS): create(b,'Program benefit', FALLBACK[i-4] if i>=4 else None)
-    print('Created 20 featured images, 20 OG images and 20 social visuals.')
+    for b in C.BENEFITS: create(b,'Program benefit')
+    print('Created 20 featured images and 40 landscape 1200 × 630 sharing visuals.')
