@@ -9,6 +9,7 @@ import hashlib
 import re
 import xml.etree.ElementTree as ET
 import program_content as C
+from build_program_pages import original_titles
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT/'index.html', *sorted((ROOT/'program').glob('**/index.html'))]
@@ -16,10 +17,11 @@ errors = []
 
 class Page(HTMLParser):
     def __init__(self):
-        super().__init__(); self.ids=[]; self.refs=[]; self.meta={}; self.canonical=None; self.dual=0
+        super().__init__(); self.ids=[]; self.refs=[]; self.meta={}; self.canonical=None; self.dual=0; self.h1=None
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if 'id' in a: self.ids.append(a['id'])
+        if tag=='h1': self.h1=(a.get('data-en'), a.get('data-si'))
         for key in ('href','src'):
             if key in a: self.refs.append(a[key])
         if tag=='meta': self.meta[a.get('property',a.get('name',''))]=a.get('content','')
@@ -50,11 +52,16 @@ for f,p in parsed.items():
         if target.is_dir(): target=target/'index.html'
         if not target.exists(): errors.append(f'{f.relative_to(ROOT)}: broken {ref}')
         elif u.fragment and target in parsed and unquote(u.fragment) not in parsed[target].ids: errors.append(f'{f.relative_to(ROOT)}: missing fragment {ref}')
+stages, benefits = original_titles()
 expected=[('stages',s) for s in C.STAGES]+[('benefits',b) for b in C.BENEFITS]
 assert len(expected)==20
 for category,item in expected:
     page=ROOT/'program'/category/item['slug']/'index.html'
     if page not in parsed: errors.append(f'Missing page {page}')
+    expected_title = stages[item['number']] if category=='stages' else benefits[item['number']][:2]
+    if parsed[page].h1 != expected_title: errors.append(f'Original title mismatch: {page}')
+    if parsed[page].meta.get('og:url') != parsed[page].canonical: errors.append(f'Wrong OG URL: {page}')
+    if parsed[page].meta.get('og:image:width') != '1200' or parsed[page].meta.get('og:image:height') != '630': errors.append(f'Wrong OG dimensions metadata: {page}')
     if parsed[page].meta.get('og:image') != C.SITE+'/assets/img/program/og/'+item['hero']: errors.append(f'Wrong OG image: {page}')
     for kind in ('hero','og','social'):
         if not (ROOT/'assets/img/program'/kind/item['hero']).is_file(): errors.append(f'Missing {kind}: {item["hero"]}')

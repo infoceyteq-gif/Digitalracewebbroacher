@@ -232,7 +232,7 @@ STAGES = [
             "A defined first practical learning activity for the Train stage.",
         ],
         "outcomes_si": [
-            "ලිඛිත, ප්‍රමුඛතාව දුන් ඩිජිටල් ක්‍රියාකාරී සැලැස්මක්.",
+            "ප්‍රමුඛතා සහිත ඩිජිටල් ක්‍රියාකාරී සැලැස්මක් පිළිබඳ අවබෝධය.",
             "සෑම නිර්දේශිත ක්‍රියාවක් සඳහාම සහ කල් දැමූ සෑම ක්‍රියාවක් සඳහාම පැහැදිලි හේතුවක්.",
             "අවශ්‍ය අයවැය, කාලය සහ උත්සාහය පිළිබඳ යථාර්ථවාදී දැක්මක්.",
             "පුහුණු අදියර සඳහා නිර්වචනය කළ පළමු ප්‍රායෝගික ඉගෙනුම් ක්‍රියාකාරකමක්.",
@@ -356,7 +356,7 @@ STAGES = [
             "The owner can explain what is live, why it exists and how to update it.",
         ],
         "outcomes_si": [
-            "සැලැස්මේ ප්‍රමුඛ ඩිජිටල් වත්කම් සජීවීව හා භාවිතයට සුදුසු වීම.",
+            "ප්‍රමුඛ ඩිජිටල් ක්‍රියාකාරකම් භාවිතයට ගත හැකි ආකාරය පිළිබඳ අවබෝධය.",
             "ස්ථාවර ප්‍රකාශන සහ විමසීම් හැසිරවීමේ දිනචරියාවක්.",
             "අන්තර්ගතය, වෙබ් අඩවිය සහ සම්බන්ධතා නාලිකා අතර ක්‍රියාත්මක සම්බන්ධතා.",
             "කුමක් සජීවීද, එය ඇත්තේ ඇයි සහ එය යාවත්කාලීන කරන්නේ කෙසේද යන්න හිමිකරුට පැහැදිලි කළ හැක.",
@@ -448,8 +448,8 @@ STAGES = [
         "meta_si": "වර්ධන අදියර Digital Race සම්පූර්ණ කරයි: අන්තර්ගතය සැලසුම් කිරීම, ප්‍රචාරණ පවත්වාගෙන යාම, වෙබ් අඩවියේ ප්‍රකාශනය, ගෙවීම් ලබා ගැනීම සහ සංඛ්‍යා ස්වාධීනව කියවීම.",
         "meaning_en": "Grow is the goal of the whole program: independent digital business management. The owner plans content, runs suitable campaigns, publishes website updates, collects payments and reads the numbers. Digital activity becomes a normal management routine rather than a series of outsourced emergencies.",
         "meaning_si": "වර්ධනය යනු සම්පූර්ණ ක්‍රමයේ අරමුණයි: ස්වාධීන ඩිජිටල් ව්‍යාපාර කළමනාකරණය. හිමිකරු අන්තර්ගතය සැලසුම් කරයි, සුදුසු ප්‍රචාරණ පවත්වාගෙන යයි, වෙබ් යාවත්කාලීන ප්‍රකාශනය කරයි, ගෙවීම් ලබා ගනී සහ සංඛ්‍යා කියවයි. ඩිජිටල් ක්‍රියාකාරකම් බාහිරින් කරවන හදිසි කටයුතු මාලාවක් නොව සාමාන්‍ය කළමනාකරණ දිනචරියාවක් බවට පත් වේ.",
-        "importance_en": "Independence protects the business long after the program ends. The owner can respond to a new product, a seasonal opportunity or a platform change without starting from zero. This does not mean never using specialist help; it means knowing what to ask for, what good work looks like and what is not worth paying for.",
-        "importance_si": "ක්‍රමය අවසන් වී බොහෝ කලකට පසුවත් ස්වාධීනත්වය ව්‍යාපාරය ආරක්ෂා කරයි. නව නිෂ්පාදනයකට, සෘතුමය අවස්ථාවකට හෝ වේදිකා වෙනසකට මුල සිට ආරම්භ නොකර ප්‍රතිචාර දැක්විය හැක. මෙයින් අදහස් වන්නේ කිසිවිටෙක විශේෂඥ උදව් නොගැනීම නොව, කුමක් ඉල්ලිය යුතුද, හොඳ කාර්යයක් යනු කුමක්ද සහ මුදල් ගෙවීමට නුසුදුසු දේ කුමක්ද යන්න දැන සිටීමයි.",
+        "importance_en": "Independent management skills can remain useful to a business after the program. The owner can respond to a new product, a seasonal opportunity or a platform change without starting from zero. This does not mean never using specialist help; it means knowing what to ask for, what good work looks like and what is not worth paying for.",
+        "importance_si": "වැඩසටහනෙන් පසුවත් ස්වාධීන කළමනාකරණ කුසලතා ව්‍යාපාරයට ප්‍රයෝජනවත් විය හැක. නව නිෂ්පාදනයකට, සෘතුමය අවස්ථාවකට හෝ වේදිකා වෙනසකට මුල සිට ආරම්භ නොකර ප්‍රතිචාර දැක්විය හැක. මෙයින් අදහස් වන්නේ කිසිවිටෙක විශේෂඥ උදව් නොගැනීම නොව, කුමක් ඉල්ලිය යුතුද, හොඳ කාර්යයක් යනු කුමක්ද සහ මුදල් ගෙවීමට නුසුදුසු දේ කුමක්ද යන්න දැන සිටීමයි.",
         "process": [
             {"title_en": "Plan the month", "title_si": "මාසය සැලසුම් කිරීම", "text_en": "The owner sets a realistic content and activity plan based on products, seasons and available time.", "text_si": "හිමිකරු නිෂ්පාදන, සෘතු සහ ලබා ගත හැකි කාලය මත යථාර්ථවාදී අන්තර්ගත හා ක්‍රියාකාරී සැලැස්මක් සකස් කරයි."},
             {"title_en": "Run the routine", "title_si": "දිනචරියාව පවත්වාගෙන යාම", "text_en": "Publishing, community responses, website updates and payment handling become normal weekly work.", "text_si": "ප්‍රකාශනය, ප්‍රජා ප්‍රතිචාර, වෙබ් යාවත්කාලීන සහ ගෙවීම් හැසිරවීම සාමාන්‍ය සතිපතා කටයුතු බවට පත් වේ."},
@@ -694,8 +694,8 @@ BENEFIT_CONTENT = {
     "01": {
         "purpose_en": "This benefit replaces digital jargon with a working mental model. Participants learn what happens between a customer seeing a post, visiting a website, sending a WhatsApp message and making a payment. Technology is explained as a connected set of tools that carry information and support decisions — not as a collection of mysterious platforms.",
         "purpose_si": "මෙම ප්‍රතිලාභය ඩිජිටල් වචන වෙනුවට ක්‍රියාත්මක මානසික ආකෘතියක් ලබා දෙයි. ගනුදෙනුකරුවෙකු පළ කිරීමක් දැකීම, වෙබ් අඩවියකට පිවිසීම, WhatsApp පණිවිඩයක් යැවීම සහ ගෙවීමක් කිරීම අතර කුමක් සිදුවේද යන්න සහභාගිවන්නන් ඉගෙන ගනී. තාක්ෂණය පැහැදිලි කරන්නේ තොරතුරු ගෙන යන හා තීරණවලට සහාය වන, එකිනෙකට සම්බන්ධ මෙවලම් කට්ටලයක් ලෙසය — අභිරහස් වේදිකා එකතුවක් ලෙස නොවේ.",
-        "relevance_en": "When the owner understands the system, every later decision becomes easier. A new platform can be assessed by the job it performs rather than by popularity. Problems can also be located: is the issue the message, the channel, the website, the response process or the payment step? That clarity prevents dependence on unexplained technical advice.",
-        "relevance_si": "හිමිකරුට පද්ධතිය තේරුම් ගිය විට, පසුව ගන්නා සෑම තීරණයක්ම පහසු වේ. නව වේදිකාවක් ජනප්‍රියතාව අනුව නොව එය කරන කාර්යය අනුව තක්සේරු කළ හැක. ගැටලු පිහිටන තැනත් හඳුනාගත හැක: ගැටලුව පණිවිඩයේද, නාලිකාවේද, වෙබ් අඩවියේද, ප්‍රතිචාර ක්‍රියාවලියේද, ගෙවීම් පියවරේද? මෙම පැහැදිලිතාව පැහැදිලි නොකළ තාක්ෂණික උපදෙස් මත යැපීම වළක්වයි.",
+        "relevance_en": "When the owner understands the system, later decisions can be made more thoughtfully. A new platform can be assessed by the job it performs rather than by popularity. Problems can also be located: is the issue the message, the channel, the website, the response process or the payment step? That clarity can help the owner question unexplained technical advice.",
+        "relevance_si": "හිමිකරුට පද්ධතිය තේරුම් ගිය විට, පසුව ගන්නා තීරණ වඩාත් දැනුවත්ව ගත හැක. නව වේදිකාවක් ජනප්‍රියතාව අනුව නොව එය කරන කාර්යය අනුව තක්සේරු කළ හැක. ගැටලු පිහිටන තැනත් හඳුනාගත හැක: ගැටලුව පණිවිඩයේද, නාලිකාවේද, වෙබ් අඩවියේද, ප්‍රතිචාර ක්‍රියාවලියේද, ගෙවීම් පියවරේද? මෙම පැහැදිලිතාව පැහැදිලි නොකළ තාක්ෂණික උපදෙස් ප්‍රශ්න කිරීමට උපකාරී විය හැක.",
         "process": [
             {"title_en": "Follow the customer path", "title_si": "ගනුදෙනුකරු මාර්ගය අනුගමනය", "text_en": "Trace one real enquiry from first discovery to response, payment and follow-up.", "text_si": "පළමු සොයාගැනීමේ සිට ප්‍රතිචාරය, ගෙවීම සහ පසු විපරම් දක්වා සැබෑ විමසීමක් අනුගමනය කරන්න."},
             {"title_en": "Name each component", "title_si": "සෑම සංරචකයක්ම නම් කිරීම", "text_en": "Understand the practical role of content, social platforms, websites, search, messaging and payments.", "text_si": "අන්තර්ගතය, සමාජ වේදිකා, වෙබ් අඩවි, සෙවුම, පණිවිඩකරණය සහ ගෙවීම්වල ප්‍රායෝගික කාර්යභාරය තේරුම් ගන්න."},
@@ -822,8 +822,8 @@ BENEFIT_CONTENT = {
     "05": {
         "purpose_en": "This benefit explains how a paid campaign is structured: objective, audience, creative, budget, duration, measurement and stopping rule. Participants learn what happens to the money and which numbers deserve attention before spending begins.",
         "purpose_si": "මෙම ප්‍රතිලාභය ගෙවූ ප්‍රචාරණයක් ව්‍යුහගත වන ආකාරය පැහැදිලි කරයි: අරමුණ, ප්‍රේක්ෂකයන්, නිර්මාණය, අයවැය, කාලසීමාව, මැනීම සහ නැවැත්වීමේ නීතිය. වියදම් ආරම්භ කිරීමට පෙර මුදල්වලට සිදුවන්නේ කුමක්ද සහ කුමන සංඛ්‍යා අවධානයට ලක්විය යුතුද යන්න සහභාගිවන්නන් ඉගෙන ගනී.",
-        "relevance_en": "Advertising can amplify a clear offer, but it can also amplify confusion. Understanding budgets protects a small business from spending without a reason, boosting posts simply because a platform suggests it, or continuing a campaign after the evidence says to pause.",
-        "relevance_si": "දැන්වීම්කරණයට පැහැදිලි පිරිනැමීමක් විස්තාරණය කළ හැකි නමුත් ව්‍යාකූලත්වයද විස්තාරණය කළ හැක. අයවැය තේරුම් ගැනීම කුඩා ව්‍යාපාරයක් හේතුවක් නැතිව වියදම් කිරීමෙන්, වේදිකාවක් යෝජනා කරන නිසා පමණක් පළ කිරීම් boost කිරීමෙන්, හෝ සාක්ෂි නතර කිරීමට පවසන පසු ප්‍රචාරණයක් දිගටම කරගෙන යාමෙන් ආරක්ෂා කරයි.",
+        "relevance_en": "Advertising can amplify a clear offer, but it can also amplify confusion. Understanding budgets can help a small business avoid spending without a reason, boosting posts simply because a platform suggests it, or continuing a campaign after the evidence says to pause.",
+        "relevance_si": "දැන්වීම්කරණයට පැහැදිලි පිරිනැමීමක් විස්තාරණය කළ හැකි නමුත් ව්‍යාකූලත්වයද විස්තාරණය කළ හැක. අයවැය තේරුම් ගැනීම හේතුවක් නොමැතිව වියදම් කිරීම හෝ ප්‍රතිඵල නොසලකා ප්‍රචාරණයක් දිගටම කරගෙන යාම අඩු කිරීමට උපකාරී විය හැක.",
         "process": [
             {"title_en": "Set the campaign job", "title_si": "ප්‍රචාරණ කාර්යය සැකසීම", "text_en": "The campaign is tied to one clear purpose, such as relevant enquiries for a defined offer.", "text_si": "ප්‍රචාරණය අරමුණු කළ පිරිනැමීමක් සඳහා අදාළ විමසීම් වැනි පැහැදිලි එක් අරමුණකට බැඳේ."},
             {"title_en": "Define audience and budget", "title_si": "ප්‍රේක්ෂකයන් හා අයවැය", "text_en": "The audience, total spend, duration and daily limit are decided before launch.", "text_si": "දියත් කිරීමට පෙර ප්‍රේක්ෂකයන්, මුළු වියදම, කාලසීමාව සහ දෛනික සීමාව තීරණය කෙරේ."},
@@ -854,8 +854,8 @@ BENEFIT_CONTENT = {
     "06": {
         "purpose_en": "This benefit teaches the owner to create marketing content that is clear, credible and useful. Flyers, posts and short videos are treated as business communication: each has a purpose, an audience, accurate information and a next step.",
         "purpose_si": "මෙම ප්‍රතිලාභය හිමිකරුට පැහැදිලි, විශ්වසනීය හා ප්‍රයෝජනවත් අලෙවිකරණ අන්තර්ගතයක් නිර්මාණය කිරීමට ඉගැන්වේ. පත්‍රිකා, පළ කිරීම් සහ කෙටි වීඩියෝ ව්‍යාපාරික සන්නිවේදනය ලෙස සලකනු ලබන අතර, සෑම එකකටම අරමුණක්, ප්‍රේක්ෂක කණ්ඩායමක්, නිවැරදි තොරතුරු සහ ඊළඟ පියවරක් ඇත.",
-        "relevance_en": "Professional-looking content alone does not make a business clear. The owner learns to choose the message before the decoration, to keep branding consistent and to avoid publishing details that create confusion about price, availability or contact. This saves time and builds trust.",
-        "relevance_si": "වෘත්තීය පෙනුම පමණක් ව්‍යාපාරයක් පැහැදිලි නොකරයි. අලංකරණයට පෙර පණිවිඩය තෝරාගැනීමට, සන්නාමය ස්ථාවරව තබා ගැනීමට සහ මිල, ලබාගත හැකි බව හෝ සම්බන්ධතා පිළිබඳ ව්‍යාකූලත්වයක් ඇති කරන විස්තර ප්‍රකාශනය නොකිරීමට හිමිකරු ඉගෙන ගනී. මෙය කාලය ඉතිරි කරන අතර විශ්වාසය ගොඩනගයි.",
+        "relevance_en": "Professional-looking content alone does not make a business clear. The owner learns to choose the message before the decoration, to keep branding consistent and to avoid publishing details that create confusion about price, availability or contact. This can reduce confusion and support trust.",
+        "relevance_si": "වෘත්තීය පෙනුම පමණක් ව්‍යාපාරයක් පැහැදිලි නොකරයි. අලංකරණයට පෙර පණිවිඩය තෝරාගැනීමට, සන්නාමය ස්ථාවරව තබා ගැනීමට සහ මිල, ලබාගත හැකි බව හෝ සම්බන්ධතා පිළිබඳ ව්‍යාකූලත්වයක් ඇති කරන විස්තර ප්‍රකාශනය නොකිරීමට හිමිකරු ඉගෙන ගනී. මෙය ව්‍යාකූලත්වය අඩු කිරීමට සහ විශ්වාසයට සහාය විය හැක.",
         "process": [
             {"title_en": "Start with the message", "title_si": "පණිවිඩයෙන් ආරම්භය", "text_en": "Define the audience, the single main point and the action the customer should take.", "text_si": "ප්‍රේක්ෂකයන්, ප්‍රධාන කරුණ සහ ගනුදෙනුකරු ගත යුතු ක්‍රියාව නිර්වචනය කරන්න."},
             {"title_en": "Design for clarity", "title_si": "පැහැදිලිතාව සඳහා නිර්මාණය", "text_en": "Use readable type, accurate images, consistent colours and enough space for the message to breathe.", "text_si": "කියවිය හැකි අකුරු, නිවැරදි රූප, ස්ථාවර වර්ණ සහ පණිවිඩයට ප්‍රමාණවත් අවකාශය භාවිත කරන්න."},
@@ -884,8 +884,8 @@ BENEFIT_CONTENT = {
         "connection_si": "අන්තර්ගත හැකියාව පුහුණුවේදී වර්ධනය වී, ක්‍රියාත්මක කිරීමේදී බහුලව භාවිත වන අතර, ප්‍රශස්තකරණයේදී පිරිපහදු කෙරේ. එය ප්‍රේක්ෂක දැනුම, ස්වාභාවික ළඟා වීම, දැන්වීම්කරණය සහ වෙබ් අඩවිය එකම ස්ථාවර ගනුදෙනුකරු අත්දැකීමකට සම්බන්ධ කරයි.",
     },
     "07": {
-        "purpose_en": "This benefit explains why a business website is a long-term asset rather than a one-time expense. It is the place where the business controls its information, presents its offer clearly and gives customers a permanent route to enquire or pay.",
-        "purpose_si": "මෙම ප්‍රතිලාභය ව්‍යාපාරික වෙබ් අඩවියක් එක් වරක් දරන වියදමක් නොව දිගුකාලීන වත්කමක් වන්නේ ඇයිදැයි පැහැදිලි කරයි. එය ව්‍යාපාරය තම තොරතුරු පාලනය කරන, පිරිනැමීම පැහැදිලිව ඉදිරිපත් කරන සහ ගනුදෙනුකරුවන්ට විමසීමට හෝ ගෙවීමට ස්ථිර මාර්ගයක් ලබා දෙන ස්ථානයයි.",
+        "purpose_en": "This benefit explains how a business website can be a long-term asset while also involving setup and ongoing costs. It can help present the offer and provide a route for customers to make contact.",
+        "purpose_si": "මෙම ප්‍රතිලාභය වෙබ් අඩවියක් දිගුකාලීන වත්කමක් විය හැකි ආකාරය පැහැදිලි කරයි. ඒ සමඟ සැකසුම් සහ අඛණ්ඩ පිරිවැයද තිබිය හැක. පිරිනැමීම පැහැදිලි කිරීමට සහ ගනුදෙනුකරුවන්ට සම්බන්ධ වීමට එය උපකාරී විය හැක.",
         "relevance_en": "Social platforms can change reach, rules and formats. A website remains the business's own organised home for services, products, location, contact details and useful answers. It supports every campaign and gives social media somewhere trustworthy to send interested people.",
         "relevance_si": "සමාජ වේදිකාවල ළඟා වීම, නීති සහ ආකෘති වෙනස් විය හැක. වෙබ් අඩවිය සේවා, නිෂ්පාදන, පිහිටීම, සම්බන්ධතා විස්තර සහ ප්‍රයෝජනවත් පිළිතුරු සඳහා ව්‍යාපාරයේම සංවිධානාත්මක නිවස ලෙස පවතී. එය සෑම ප්‍රචාරණයකටම සහාය වන අතර උනන්දුවක් දක්වන පුද්ගලයින් යැවිය හැකි විශ්වසනීය ස්ථානයක් සමාජ මාධ්‍යයට ලබා දෙයි.",
         "process": [
@@ -950,12 +950,12 @@ BENEFIT_CONTENT = {
     "09": {
         "purpose_en": "This benefit introduces digital payment methods as part of the customer journey. Participants learn the practical differences between card, mobile and wallet options, what must be checked before setup, and how to receive payment safely and clearly.",
         "purpose_si": "මෙම ප්‍රතිලාභය ඩිජිටල් ගෙවීම් ක්‍රම ගනුදෙනුකරු ගමනේ කොටසක් ලෙස හඳුන්වා දෙයි. කාඩ්, ජංගම සහ පසුම්බි විකල්ප අතර ප්‍රායෝගික වෙනස්කම්, සැකසීමට පෙර පරීක්ෂා කළ යුතු දේ සහ ගෙවීම් ආරක්ෂිතව හා පැහැදිලිව ලබා ගන්නා ආකාරය සහභාගිවන්නන් ඉගෙන ගනී.",
-        "relevance_en": "A customer who is ready to pay should not be confused by the last step. Clear payment instructions, confirmation and record keeping reduce friction and disputes. Understanding fees, settlement and safety also helps the owner choose a method that fits the business rather than accepting every new option.",
-        "relevance_si": "ගෙවීමට සූදානම් ගනුදෙනුකරුවෙකු අවසන් පියවරෙන් ව්‍යාකූල නොවිය යුතුය. පැහැදිලි ගෙවීම් උපදෙස්, තහවුරු කිරීම සහ වාර්තා තබාගැනීම ඝර්ෂණය හා ආරවුල් අඩු කරයි. ගාස්තු, පියවීම සහ ආරක්ෂාව තේරුම් ගැනීම සෑම නව විකල්පයක්ම පිළිගැනීම වෙනුවට ව්‍යාපාරයට ගැලපෙන ක්‍රමයක් තෝරාගැනීමටත් හිමිකරුට උදව් කරයි.",
+        "relevance_en": "A customer who is ready to pay should not be confused by the last step. Clear payment instructions, confirmation and record keeping can reduce confusion and help resolve disputes. Understanding fees, settlement and safety also helps the owner choose a method that fits the business rather than accepting every new option.",
+        "relevance_si": "ගෙවීමට සූදානම් ගනුදෙනුකරුවෙකු අවසන් පියවරෙන් ව්‍යාකූල නොවිය යුතුය. පැහැදිලි ගෙවීම් උපදෙස්, තහවුරු කිරීම සහ වාර්තා තබාගැනීම ව්‍යාකූලත්වය අඩු කිරීමට සහ ආරවුල් විසඳීමට උපකාරී විය හැක. ගාස්තු, පියවීම සහ ආරක්ෂාව තේරුම් ගැනීම සෑම නව විකල්පයක්ම පිළිගැනීම වෙනුවට ව්‍යාපාරයට ගැලපෙන ක්‍රමයක් තෝරාගැනීමටත් හිමිකරුට උදව් කරයි.",
         "process": [
             {"title_en": "Map the payment moment", "title_si": "ගෙවීම් අවස්ථාව", "text_en": "Identify when and where customers need to pay: in person, on delivery, by link or through a website.", "text_si": "ගනුදෙනුකරුවන්ට ගෙවිය යුතු වේලාව හා ස්ථානය හඳුනා ගන්න: පුද්ගලිකව, භාරදීමේදී, සබැඳියකින් හෝ වෙබ් අඩවියක් හරහා."},
             {"title_en": "Compare suitable options", "title_si": "සුදුසු විකල්ප", "text_en": "Review convenience, fees, settlement, customer familiarity and the records each method provides.", "text_si": "සුවිශේෂත්වය, ගාස්තු, පියවීම, ගනුදෙනුකරු හුරුපුරුදු බව සහ සෑම ක්‍රමයක්ම සපයන වාර්තා සමාලෝචනය කරන්න."},
-            {"title_en": "Set up with safety in mind", "title_si": "ආරක්ෂාව සමඟ", "text_en": "Verification, confirmation and basic fraud awareness are included before the option is offered.", "text_si": "විකල්පය පිරිනැමීමට පෙර සත්‍යාපනය, තහවුරු කිරීම සහ මූලික වංචා පිළිබඳ අවබෝධය ඇතුළත් කෙරේ."},
+            {"title_en": "Set up with safety in mind", "title_si": "ආරක්ෂාව සමඟ", "text_en": "Consider verification, confirmation and basic fraud awareness before offering an option.", "text_si": "විකල්පය පිරිනැමීමට පෙර සත්‍යාපනය, තහවුරු කිරීම සහ මූලික වංචා පිළිබඳ අවබෝධය ඇතුළත් කෙරේ."},
             {"title_en": "Reconcile and follow up", "title_si": "ගැලපීම හා පසු විපරම", "text_en": "The owner learns to match payments with orders and handle questions without confusion.", "text_si": " ඇණවුම් සමඟ ගෙවීම් ගැලපීමටත්, ව්‍යාකූලත්වයකින් තොරව ප්‍රශ්න හැසිරවීමටත් හිමිකරු ඉගෙන ගනී."},
         ],
         "application_en": "Payment guidance is connected to website and implementation work. The owner learns to write clear payment instructions, check that a payment has actually been received and keep a simple record. No payment method is presented as universally best; suitability depends on the business and its customers.",
@@ -982,8 +982,8 @@ BENEFIT_CONTENT = {
     "10": {
         "purpose_en": "This benefit shows where artificial intelligence can genuinely help a small business: drafting routine replies, summarising information, supporting research and preparing first drafts of content. It also makes clear what AI cannot do — understand the business context automatically, take responsibility or replace human approval.",
         "purpose_si": "මෙම ප්‍රතිලාභය කෘත්‍රිම බුද්ධිය කුඩා ව්‍යාපාරයකට සැබවින්ම උදව් කළ හැකි තැන් පෙන්වයි: නිරන්තර පිළිතුරු කෙටුම්පත් කිරීම, තොරතුරු සාරාංශ කිරීම, පර්යේෂණවලට සහාය වීම සහ අන්තර්ගතයේ පළමු කෙටුම්පත් සකස් කිරීම. AI ට කළ නොහැකි දේද එය පැහැදිලි කරයි — ව්‍යාපාරික සන්දර්භය ස්වයංක්‍රීයව තේරුම් ගැනීම, වගකීම භාරගැනීම හෝ මානව අනුමැතිය ප්‍රතිස්ථාපනය කිරීම.",
-        "relevance_en": "Used carefully, AI can reduce repetitive preparation time. Used carelessly, it can produce generic content, incorrect details or promises the business did not intend to make. This benefit teaches a controlled workflow: useful input, AI processing, human review and approved output.",
-        "relevance_si": "ප්‍රවේශමෙන් භාවිත කළ විට, AI ට නිරන්තර සූදානම් කිරීමේ කාලය අඩු කළ හැක. නොසැලකිලිමත් ලෙස භාවිත කළ විට, එය සාමාන්‍ය අන්තර්ගතය, වැරදි විස්තර හෝ ව්‍යාපාරය කිරීමට අදහස් නොකළ පොරොන්දු නිර්මාණය කළ හැක. මෙම ප්‍රතිලාභය පාලිත ක්‍රියාපටියක් ඉගැන්වේ: ප්‍රයෝජනවත් ආදානය, AI සැකසීම, මානව සමාලෝචනය සහ අනුමත ප්‍රතිදානය.",
+        "relevance_en": "Used carefully, AI can reduce repetitive preparation time. Used carelessly, it can produce generic content, incorrect details or promises the business did not intend to make. One possible safeguard is to review useful input, AI processing and output before approval.",
+        "relevance_si": "ප්‍රවේශමෙන් භාවිත කළ විට, AI ට නිරන්තර සූදානම් කිරීමේ කාලය අඩු කළ හැක. නොසැලකිලිමත් ලෙස භාවිත කළ විට, එය සාමාන්‍ය අන්තර්ගතය, වැරදි විස්තර හෝ ව්‍යාපාරය කිරීමට අදහස් නොකළ පොරොන්දු නිර්මාණය කළ හැක. එක් ආරක්ෂිත පිළිවෙතක් වන්නේ ප්‍රයෝජනවත් ආදානය හා AI ප්‍රතිදානය මිනිසෙකු විසින් සමාලෝචනය කර අනුමත කිරීමයි.",
         "process": [
             {"title_en": "Choose a suitable task", "title_si": "සුදුසු කාර්යයක්", "text_en": "Start with repetitive, low-risk work such as a first draft or a summary.", "text_si": "පළමු කෙටුම්පතක් හෝ සාරාංශයක් වැනි නිරන්තර, අඩු අවදානම් කාර්යයකින් ආරම්භ කරන්න."},
             {"title_en": "Provide useful input", "title_si": "ප්‍රයෝජනවත් ආදානය", "text_en": "Give accurate product information, customer context and clear instructions.", "text_si": "නිවැරදි නිෂ්පාදන තොරතුරු, ගනුදෙනුකරු සන්දර්භය සහ පැහැදිලි උපදෙස් ලබා දෙන්න."},
@@ -1001,7 +1001,7 @@ BENEFIT_CONTENT = {
         "outcomes_si": [
             "AI සහාය ප්‍රයෝජනවත් හා අඩු අවදානම් කාර්යයන් හඳුනාගැනීම.",
             "නිවැරදි ව්‍යාපාරික තොරතුරු භාවිතයෙන් පැහැදිලි උපදෙසක් ලිවීම.",
-            " කරුණුමය වැරදි, ස්වරය සහ අනිච්ඡාක පොරොන්දු සඳහා AI ප්‍රතිදානය සමාලෝචනය කිරීම.",
+            " කරුණුමය වැරදි, ස්වරය සහ අනපේක්ෂිත පොරොන්දු සඳහා AI ප්‍රතිදානය සමාලෝචනය කිරීම.",
             "අවසන් අනුමැතිය ව්‍යාපාර හිමිකරු සතුව තබා ගැනීම.",
         ],
         "examples": [
@@ -1073,7 +1073,7 @@ BENEFIT_CONTENT = {
             {"title_en": "Pausing a campaign with no destination", "title_si": "ගමනාන්තයක් නැති ප්‍රචාරණයක්", "text_en": "A campaign continues to spend even though its landing page is outdated and enquiries are poor. The review pauses the spend first, then fixes the destination, rather than increasing the budget to compensate.", "text_si": "LandingPage යල් පැන ගිය අතර විමසීම් දුර්වල වුවද ප්‍රචාරණයක් දිගටම වියදම් කරයි. සමාලෝචනය පළමුව වියදම නතර කර, පසුව ගමනාන්තය නිවැරදි කරයි; වන්දි ගෙවීමට අයවැය වැඩි නොකරයි."},
         ],
         "connection_en": "Expenditure awareness starts in Diagnose and shapes the Consult plan. It continues in Optimize, where every renewal and campaign is judged by evidence. The result is not austerity, but spending that the owner understands and controls.",
-        "connection_si": "වියදම් පිළිබඳ අවබෝධය විශ්ලේෂණයෙන් ආරම්භ වී උපදේශන සැලැස්ම හැඩගස්වයි. එය ප්‍රශස්තකරණයේදී දිගටම පවතින අතර, සෑම අලුත් කිරීමක්ම හා ප්‍රචාරණයක්ම සාක්ෂි අනුව විනිශ්චය කෙරේ. ප්‍රතිඵලය කප්පාදුව නොව, හිමිකරු තේරුම් ගන්නා හා පාලනය කරන වියදමයි.",
+        "connection_si": "වියදම් පිළිබඳ අවබෝධය විශ්ලේෂණයෙන් ආරම්භ වී උපදේශන සැලැස්ම හැඩගස්වයි. එය ප්‍රශස්තකරණයේදී දිගටම පවතින අතර, සෑම අලුත් කිරීමක්ම හා ප්‍රචාරණයක්ම සාක්ෂි අනුව විනිශ්චය කෙරේ. අරමුණ කප්පාදුව පමණක් නොව, හිමිකරුට තේරුම් ගෙන පාලනය කළ හැකි වියදම් වේ.",
     },
     "13": {
         "purpose_en": "This benefit is about the owner's confidence to perform routine digital work without hesitation. It grows through repeated practice: planning, creating, publishing, responding, checking and correcting. Confidence here is evidence-based, not motivational language.",
@@ -1108,8 +1108,8 @@ BENEFIT_CONTENT = {
         "connection_si": "විශ්වාසය සෑම අදියරක් හරහාම වර්ධනය වන අතර වර්ධනයේ ප්‍රායෝගික පදනම වේ. එය සෘජුවම අවසන් ප්‍රතිලාභයට මග පෙන්වයි: ක්‍රමයෙන් පසු ස්වාධීනව දිගටම කරගෙන යාමේ හැකියාව.",
     },
     "14": {
-        "purpose_en": "This benefit reflects the program’s goal of helping the owner continue digital management more independently. Knowledge, routines, records and judgement remain inside the business after the formal sessions end.",
-        "purpose_si": "මෙම ප්‍රතිලාභය හිමිකරුට ඩිජිටල් කළමනාකරණය වඩා ස්වාධීනව කරගෙන යාමට උපකාර කිරීමේ ක්‍රමයේ අරමුණ නිරූපණය කරයි. විධිමත් සැසි අවසන් වූ පසු දැනුම, දිනචරියා, වාර්තා සහ විනිශ්චය ව්‍යාපාරය තුළම රැඳී පවතී.",
+        "purpose_en": "This benefit reflects the program’s goal of helping the owner continue digital management more independently. The aim is to retain useful knowledge and judgement within the business beyond participation.",
+        "purpose_si": "මෙම ප්‍රතිලාභය හිමිකරුට ඩිජිටල් කළමනාකරණය වඩා ස්වාධීනව කරගෙන යාමට උපකාර කිරීමේ ක්‍රමයේ අරමුණ නිරූපණය කරයි. සහභාගීත්වයෙන් පසුවත් ප්‍රයෝජනවත් දැනුම සහ තීරණ ගැනීමේ හැකියාව ව්‍යාපාරය තුළ රඳවා ගැනීම මෙහි අරමුණයි.",
         "relevance_en": "Independence does not mean working alone forever. It means the business can choose when help is useful, brief a specialist clearly and evaluate the result. New products, seasons and technologies can be handled through the same cycle: diagnose, plan, learn, implement, optimise and grow.",
         "relevance_si": "ස්වාධීනත්වය යනු සදහටම තනිව වැඩ කිරීම නොවේ. එයින් අදහස් වන්නේ ව්‍යාපාරයට උදව් ප්‍රයෝජනවත් වන්නේ කවදාද යන්න තෝරා ගැනීමට, විශේෂඥයෙකුට පැහැදිලිව සාරාංශයක් ලබා දීමට සහ ප්‍රතිඵලය තක්සේරු කිරීමට හැකි වීමයි. නව නිෂ්පාදන, සෘතු සහ තාක්ෂණ එම චක්‍රය හරහාම හැසිරවිය හැක: විශ්ලේෂණය, සැලසුම, ඉගෙනීම, ක්‍රියාත්මක කිරීම, ප්‍රශස්තකරණය සහ වර්ධනය.",
         "process": [
@@ -1130,7 +1130,7 @@ BENEFIT_CONTENT = {
             "ක්‍රමයෙන් පසු මාසික ඩිජිටල් කළමනාකරණ දිනචරියාව දිගටම කරගෙන යාම.",
             "ඊළඟ ක්‍රියාව තීරණය කිරීමට වාර්තා සහ සාක්ෂි භාවිත කිරීම.",
             "නිරන්තර යාවත්කාලීන සහ ගනුදෙනුකරු සන්නිවේදනය සෘජුවම හැසිරවීම.",
-            "අයිතිය නොනැතිව විශේෂඥ සහාය සාරාංශගත කිරීම හා තක්සේරු කිරීම.",
+            "ව්‍යාපාරයේ පාලනය රඳවා ගනිමින් විශේෂඥ සහාය සඳහා අවශ්‍යතා පැහැදිලි කර එය තක්සේරු කිරීම.",
         ],
         "examples": [
             {"title_en": "A new season, the same capable cycle", "title_si": "නව සෘතුවක්, එම හැකියාව ඇති චක්‍රය", "text_en": "When a new season approaches, the owner reviews the previous period, updates the plan, prepares content and checks the website before considering any paid support. The business improves through its own management cycle.", "text_si": "නව සෘතුවක් ළඟා වන විට, හිමිකරු පෙර කාලය සමාලෝචනය කර, සැලැස්ම යාවත්කාලීන කර, අන්තර්ගතය සකස් කර, ගෙවූ සහායක් සලකා බැලීමට පෙර වෙබ් අඩවිය පරීක්ෂා කරයි. ව්‍යාපාරය වැඩිදියුණු වන්නේ තමන්ගේම කළමනාකරණ චක්‍රය හරහාය."},

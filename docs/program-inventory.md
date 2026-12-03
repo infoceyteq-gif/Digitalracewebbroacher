@@ -2,7 +2,7 @@
 
 **Status: local draft, not published.** Production URLs below are intended canonical URLs, not verified live links. All 20 routes returned HTTP 200 locally and passed static link and metadata checks. Chromium checks passed locally at widths 320, 390, 768 and 1440; live sharing previews, live URLs and editorial review remain outstanding. English and Sinhala content is drafted, not professionally proofread. The original Sinhala titles are preserved from the homepage; some source wording needs editorial review.
 
-Each featured image is 1376 × 768, each OG image is 1200 × 630, and each social visual is 1200 × 630. All exist locally. Stage images and benefit images 01–04 use newly generated base imagery; benefits 05 and 07–14 use new generated base imagery, while benefit 06 still uses existing website imagery pending an original replacement. Social and OG layouts are individually composed.
+Each featured image is 1376 × 768, each OG image is 1200 × 630, and each social visual is 1200 × 630. All exist locally. All six stage images and fourteen benefit images use newly generated, topic-specific base imagery. Social and OG layouts are individually composed.
 
 | No. | Category | Original title | Intended direct URL (unpublished) | Featured image | OG image | Social image | Content | Mobile / live |
 |---|---|---|---|---|---|---|---|---|
@@ -64,5 +64,4 @@ Each featured image is 1376 × 768, each OG image is 1200 × 630, and each socia
 - GitHub Pages is configured to publish from `main` at the existing custom domain. This work is on the Arena working branch and is not live until integrated and deployed.
 - The sandbox cannot connect to the production domain; use a network with access to verify each final URL and social crawler previews after deployment.
 - Chromium local checks passed at widths 320, 390, 768 and 1440, including language switching, direct URLs, refresh, card links, navigation, and the registration WhatsApp handoff. Test on real mobile devices and verify live social previews after deployment.
-- Replace the reused benefit 06 photograph with an original page-specific image when generation is available; regenerate its assets.
 - Have a fluent Sinhala editor review both the preserved source titles and all new text; review the expanded descriptions against the actual program offering before publication.

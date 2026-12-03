@@ -22,6 +22,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import program_content as C  # noqa: E402
+import program_editorial
+program_editorial.apply(C)
 
 SITE = C.SITE
 OUT = os.path.join(ROOT, "program")
@@ -544,12 +546,12 @@ def build_stage(stage, stages, stage_titles, benefit_titles):
     toc_items = [
         ("meaning", "What this stage means", "මෙම අදියරේ අර්ථය"),
         ("importance", "Why this stage matters to your business", "මෙය ඔබේ ව්‍යාපාරයට වැදගත් වන්නේ ඇයි"),
-        ("happens", "What happens during this stage", "මෙම අදියරේදී සිදුවන්නේ කුමක්ද"),
-        ("guidance", "How CEYTEQ guides the business owner", "CEYTEQ ව්‍යාපාර හිමිකරුට මග පෙන්වන ආකාරය"),
-        ("capabilities", "Knowledge and practical capabilities you develop", "ඔබ වර්ධනය කරගන්නා දැනුම හා ප්‍රායෝගික හැකියාවන්"),
-        ("outcomes", "Expected learning outcomes", "අපේක්ෂිත ඉගෙනුම් ප්‍රතිඵල"),
+        ("happens", "Illustrative activities to consider", "සලකා බැලිය හැකි ක්‍රියාකාරකම්"),
+        ("guidance", "CEYTEQ guidance and questions to ask", "CEYTEQ මගපෙන්වීම සහ විමසිය යුතු ප්‍රශ්න"),
+        ("capabilities", "Knowledge and practical capabilities to develop", "වර්ධනය කරගත හැකි දැනුම හා ප්‍රායෝගික හැකියාවන්"),
+        ("outcomes", "Learning goals", "ඉගෙනුම් අරමුණු"),
         ("examples", "Practical examples", "ප්‍රායෝගික උදාහරණ"),
-        ("connection", "How this stage connects to the next stage", "මෙම අදියර ඊළඟ අදියරට සම්බන්ධ වන ආකාරය"),
+        ("connection", "Connection to the wider program", "පුළුල් වැඩසටහනට සම්බන්ධය"),
         ("modules", "Practical modules connected to this stage", "මෙම අදියරට සම්බන්ධ ප්‍රායෝගික මොඩියුල"),
         ("workflows", "System workflows connected to this stage", "මෙම අදියරට සම්බන්ධ පද්ධති ක්‍රියාපටි"),
         ("related", "Related program details", "අදාළ ක්‍රමයේ විස්තර"),
@@ -599,22 +601,22 @@ def build_stage(stage, stages, stage_titles, benefit_titles):
     body.append(section_heading("importance", "Why this stage matters to your business", "මෙය ඔබේ ව්‍යාපාරයට වැදගත් වන්නේ ඇයි"))
     body.append(paragraphs([(s["importance_en"], s["importance_si"])]))
 
-    body.append(section_heading("happens", "What happens during this stage", "මෙම අදියරේදී සිදුවන්නේ කුමක්ද"))
+    body.append(section_heading("happens", "Illustrative activities to consider", "සලකා බැලිය හැකි ක්‍රියාකාරකම්"))
     body.append(steps_block(s["process"]))
 
-    body.append(section_heading("guidance", "How CEYTEQ guides the business owner", "CEYTEQ ව්‍යාපාර හිමිකරුට මග පෙන්වන ආකාරය"))
+    body.append(section_heading("guidance", "CEYTEQ guidance and questions to ask", "CEYTEQ මගපෙන්වීම සහ විමසිය යුතු ප්‍රශ්න"))
     body.append(paragraphs([(s["guidance_en"], s["guidance_si"])]))
 
-    body.append(section_heading("capabilities", "Knowledge and practical capabilities you develop", "ඔබ වර්ධනය කරගන්නා දැනුම හා ප්‍රායෝගික හැකියාවන්"))
+    body.append(section_heading("capabilities", "Knowledge and practical capabilities to develop", "වර්ධනය කරගත හැකි දැනුම හා ප්‍රායෝගික හැකියාවන්"))
     body.append(ticks_block(s["capabilities_en"], s["capabilities_si"]))
 
-    body.append(section_heading("outcomes", "Expected learning outcomes", "අපේක්ෂිත ඉගෙනුම් ප්‍රතිඵල"))
+    body.append(section_heading("outcomes", "Learning goals", "ඉගෙනුම් අරමුණු"))
     body.append(ticks_block(s["outcomes_en"], s["outcomes_si"]))
 
     body.append(section_heading("examples", "Practical examples", "ප්‍රායෝගික උදාහරණ"))
     body.append(examples_block(s["examples"]))
 
-    body.append(section_heading("connection", "How this stage connects to the next stage", "මෙම අදියර ඊළඟ අදියරට සම්බන්ධ වන ආකාරය"))
+    body.append(section_heading("connection", "Connection to the wider program", "පුළුල් වැඩසටහනට සම්බන්ධය"))
     body.append(paragraphs([(s["connection_en"], s["connection_si"])]))
     body.append(workflow_diagram(
         diag_steps,
@@ -625,15 +627,15 @@ def build_stage(stage, stages, stage_titles, benefit_titles):
 
     body.append(section_heading("modules", "Practical modules connected to this stage", "මෙම අදියරට සම්බන්ධ ප්‍රායෝගික මොඩියුල"))
     body.append(paragraphs([(
-        "These existing Digital Race practical modules are used in this stage. Each one remains available on the main program page with its original title, description and outcome.",
-        "මෙම පවතින Digital Race ප්‍රායෝගික මොඩියුල මෙම අදියරේදී භාවිත කෙරේ. ඒ සෑම එකක්ම මුල් මාතෘකාව, විස්තරය සහ ප්‍රතිඵලය සමඟ ප්‍රධාන ක්‍රමයේ පිටුවේ ලබා ගත හැක.",
+        "These existing Digital Race practical modules relate to this stage. Each one remains available on the main program page with its original title, description and outcome.",
+        "පවතින Digital Race ප්‍රායෝගික මොඩියුල මෙම අදියරට සම්බන්ධ වේ. ඒ සෑම එකක්ම මුල් මාතෘකාව, විස්තරය සහ ප්‍රතිඵලය සමඟ ප්‍රධාන ක්‍රමයේ පිටුවේ ලබා ගත හැක.",
     )]))
     body.append(related_cards(depth, module_cards(depth, s["modules"])))
 
     body.append(section_heading("workflows", "System workflows connected to this stage", "මෙම අදියරට සම්බන්ධ පද්ධති ක්‍රියාපටි"))
     body.append(paragraphs([(
-        "The system diagrams on the main page explain the order in which the work happens. The workflows below are the ones most directly used to teach this stage.",
-        "ප්‍රධාන පිටුවේ පද්ධති රූප සටහන් කාර්යය සිදුවන අනුපිළිවෙල පැහැදිලි කරයි. පහත ක්‍රියාපටි මෙම අදියර ඉගැන්වීමට වඩාත් සෘජුවම භාවිත වන ඒවාය.",
+        "The system diagrams on the main page explain the order in which the work happens. The workflows below provide related context for this stage.",
+        "ප්‍රධාන පිටුවේ පද්ධති රූප සටහන් කාර්යය සිදුවන අනුපිළිවෙල පැහැදිලි කරයි. පහත ක්‍රියාපටි මෙම අදියරට අදාළ සන්දර්භය සපයයි.",
     )]))
     body.append(related_cards(depth, workflow_cards(depth, s["workflows"])))
 
@@ -694,7 +696,7 @@ def build_benefit(benefit, benefits, stage_titles, benefit_titles):
     n = int(b["number"])
     content = C.BENEFIT_CONTENT[b["number"]]
     title_en, title_si = benefit_titles[b["number"]][0], benefit_titles[b["number"]][1]
-    short_en, short_si = benefit_titles[b["number"]][2], benefit_titles[b["number"]][3]
+    short_en, short_si = benefit_titles[b["number"]][2], b["short_si"]
     canonical = page_url("benefits", b["slug"])
     hero_file = hero_rel(b["hero"])
     social_file = social_rel(b["hero"])
@@ -714,9 +716,9 @@ def build_benefit(benefit, benefits, stage_titles, benefit_titles):
     toc_items = [
         ("purpose", "Purpose of this benefit", "මෙම ප්‍රතිලාභයේ අරමුණ"),
         ("relevance", "Why it matters for a business", "ව්‍යාපාරයකට එය වැදගත් වන්නේ ඇයි"),
-        ("application", "How it is applied in Digital Race", "Digital Race හිදී එය යොදන ආකාරය"),
-        ("process", "What you learn to do", "ඔබ ඉගෙන ගන්නා දේ"),
-        ("outcomes", "Expected learning outcomes", "අපේක්ෂිත ඉගෙනුම් ප්‍රතිඵල"),
+        ("application", "Possible practical application", "ප්‍රායෝගිකව යෙදිය හැකි ආකාරය"),
+        ("process", "Practical actions to consider", "සලකා බැලිය හැකි ප්‍රායෝගික ක්‍රියා"),
+        ("outcomes", "Learning goals", "ඉගෙනුම් අරමුණු"),
         ("examples", "Practical examples", "ප්‍රායෝගික උදාහරණ"),
         ("connection", "Connection to the wider program", "පුළුල් ක්‍රමය සමඟ සම්බන්ධය"),
         ("modules", "Related practical modules and workflows", "අදාළ ප්‍රායෝගික මොඩියුල හා ක්‍රියාපටි"),
@@ -762,13 +764,13 @@ def build_benefit(benefit, benefits, stage_titles, benefit_titles):
     body.append(section_heading("relevance", "Why it matters for a business", "ව්‍යාපාරයකට එය වැදගත් වන්නේ ඇයි"))
     body.append(paragraphs([(content["relevance_en"], content["relevance_si"])]))
 
-    body.append(section_heading("application", "How it is applied in Digital Race", "Digital Race හිදී එය යොදන ආකාරය"))
+    body.append(section_heading("application", "Possible practical application", "ප්‍රායෝගිකව යෙදිය හැකි ආකාරය"))
     body.append(paragraphs([(content["application_en"], content["application_si"])]))
 
-    body.append(section_heading("process", "What you learn to do", "ඔබ ඉගෙන ගන්නා දේ"))
+    body.append(section_heading("process", "Practical actions to consider", "සලකා බැලිය හැකි ප්‍රායෝගික ක්‍රියා"))
     body.append(steps_block(content["process"]))
 
-    body.append(section_heading("outcomes", "Expected learning outcomes", "අපේක්ෂිත ඉගෙනුම් ප්‍රතිඵල"))
+    body.append(section_heading("outcomes", "Learning goals", "ඉගෙනුම් අරමුණු"))
     body.append(ticks_block(content["outcomes_en"], content["outcomes_si"]))
 
     body.append(section_heading("examples", "Practical examples", "ප්‍රායෝගික උදාහරණ"))
@@ -785,8 +787,8 @@ def build_benefit(benefit, benefits, stage_titles, benefit_titles):
 
     body.append(section_heading("modules", "Related practical modules and workflows", "අදාළ ප්‍රායෝගික මොඩියුල හා ක්‍රියාපටි"))
     body.append(paragraphs([(
-        "This benefit is taught through the following existing practical modules and system workflows. They remain part of the main Digital Race program page.",
-        "මෙම ප්‍රතිලාභය පහත පවතින ප්‍රායෝගික මොඩියුල හා පද්ධති ක්‍රියාපටි හරහා ඉගැන්වේ. ඒවා ප්‍රධාන Digital Race ක්‍රමයේ පිටුවේම කොටසකි.",
+        "The following existing practical modules and system workflows provide related context for this benefit. They remain part of the main Digital Race program page.",
+        "පහත පවතින ප්‍රායෝගික මොඩියුල හා පද්ධති ක්‍රියාපටි මෙම ප්‍රතිලාභයට අදාළ සන්දර්භය සපයයි. ඒවා ප්‍රධාන Digital Race ක්‍රමයේ පිටුවේම කොටසකි.",
     )]))
     body.append(related_cards(depth, module_cards(depth, b["related"]["modules"]) + workflow_cards(depth, b["related"]["workflows"])))
 
@@ -876,7 +878,7 @@ def build_hub(stage_titles, benefit_titles):
             "kind_en": "Program Benefit " + b["number"],
             "kind_si": "ක්‍රමයේ ප්‍රතිලාභය " + b["number"],
             "note_en": benefit_titles[b["number"]][2],
-            "note_si": benefit_titles[b["number"]][3],
+            "note_si": b["short_si"],
         })
 
     hero = """<section class="phero"><div class="wrap phero__in" style="display:block;max-width:900px">

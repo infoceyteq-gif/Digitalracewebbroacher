@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose branded page images. Benefit 06 uses project photography until replaced."""
+"""Compose branded page images from page-specific generated source photography."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import program_content as C
@@ -21,9 +21,7 @@ def wrap(draw, text, f, max_width):
 def create(item, category):
     name = item['hero']; stem = Path(name).stem
     source = OUT/'hero'/f'{stem}-base.jpg'
-    if not source.exists():
-        if stem != 'benefit-06-marketing-content': raise FileNotFoundError(source)
-        source = ROOT/'assets/img/flyer-design.jpg'
+    if not source.exists(): raise FileNotFoundError(source)
     photo = Image.open(source).convert('RGB')
     ImageOps.fit(photo, (1376,768), Image.Resampling.LANCZOS).save(OUT/'hero'/name,quality=88,optimize=True,progressive=True)
     im=Image.new('RGB',(1200,630),'#0a1a32'); d=ImageDraw.Draw(im)
